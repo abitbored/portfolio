@@ -62,6 +62,8 @@ export function Home() {
         <div className="byline">
           <p className="occupation">{profile.role}</p>
           <h1>{profile.name}</h1>
+        </div>
+        <div>
           <p className="intro-copy">
             I’m Abi, a backend engineer in Yogyakarta. I’ve built education
             software and automated database maintenance. I love medieval and
@@ -80,18 +82,6 @@ export function Home() {
               Email me <ArrowUpRight size={15} />
             </a>
           </div>
-        </div>
-        <div className="gatehouse" aria-hidden="true">
-          <img
-            src="/art/gatehouse-960.webp"
-            srcSet="/art/gatehouse-540.webp 540w, /art/gatehouse-960.webp 960w"
-            sizes="(max-width: 800px) 94vw, 660px"
-            width="960"
-            height="640"
-            alt=""
-            fetchPriority="high"
-          />
-          <i className="pennant" />
         </div>
       </section>
       <section id="projects" tabIndex={-1} className="journal-section">
