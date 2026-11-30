@@ -3,7 +3,12 @@ import { StaticRouter } from "react-router";
 import { App, metadata } from "./App";
 import { projects } from "./projects";
 import { profile } from "./profile";
-export const paths = ["/", ...projects.map((p) => "/projects/" + p.slug)];
+import { shippingNote } from "./ShippingNote";
+export const paths = [
+  "/",
+  shippingNote.path,
+  ...projects.map((p) => "/projects/" + p.slug),
+];
 export function render(path: string) {
   return {
     body: renderToString(

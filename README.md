@@ -1,6 +1,6 @@
 # ~/abi
 
-Abimanyu Wahyu Palagan’s English-language engineering portfolio. React, strict TypeScript, React Router, Vite, and Tailwind CSS produce a static site with six pre-rendered public pages.
+Abimanyu Wahyu Palagan’s English-language engineering portfolio. React, strict TypeScript, React Router, Vite, and Tailwind CSS produce a static site with a pre-rendered homepage, five case studies, and an engineering note.
 
 ## Local development
 
