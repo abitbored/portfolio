@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Link } from "./PageLink";
 import { career, expertise, profile } from "./profile";
 import { getProject } from "./projects";
@@ -30,19 +30,15 @@ export function Home() {
         <div className="byline">
           <p className="occupation">{profile.role}</p>
           <h1>{profile.name}</h1>
-          <p className="location">
-            <MapPin size={14} />
-            {profile.location} · Open to relocation
-          </p>
+          <p className="location">Open to relocation</p>
         </div>
         <div className="intro-letter">
           <p className="standfirst">
-            I’m Abi. I build the software behind web applications and the tools
-            that help teams maintain them.
+            I’m Abi, a software engineer based in Yogyakarta.
           </p>
           <p>
-            At Zettabyte, that meant developing features for education software,
-            working on the Angular frontend, and automating database maintenance
+            At Zettabyte, I built backend features for education software,
+            worked on its Angular frontend, and automated database maintenance
             with Jenkins.
           </p>
           <div className="intro-actions">
@@ -84,7 +80,7 @@ export function Home() {
       <section className="journal-section">
         <h2>Projects &amp; writing</h2>
         <div className="journal-index">
-          <article>
+          <article className="index-note">
             <small>Engineering note</small>
             <h3>
               <Link to="/how-this-site-ships">
@@ -105,8 +101,8 @@ export function Home() {
               </Link>
             </h3>
             <p>
-              {getProject("huze")?.summary} I developed and deployed the backend
-              on Google Cloud Platform.
+              For my Bangkit capstone, I built and deployed the backend for a
+              pet ownership app on Google Cloud Platform.
             </p>
           </article>
           <article>
@@ -120,6 +116,12 @@ export function Home() {
               Product browsing, shopping carts, checkout, and JWT authentication
               in a Go and PostgreSQL API.
             </p>
+            <a
+              className="notebook-link"
+              href={getProject("online-store-backend")?.repositoryUrl}
+            >
+              Read the Go source <ArrowUpRight size={15} />
+            </a>
           </article>
         </div>
       </section>
@@ -159,7 +161,7 @@ export function Home() {
       >
         <div>
           <h2>Get in touch</h2>
-          <p>For software engineering opportunities and collaboration.</p>
+          <p>I’m open to software engineering roles.</p>
         </div>
         <a className="notebook-link" href={"mailto:" + profile.email}>
           {profile.email} <ArrowUpRight size={16} />
