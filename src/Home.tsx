@@ -14,7 +14,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { career, expertise, profile } from "./profile";
 import { projects } from "./projects";
 import { Tags } from "./Detail";
-import { StackDrawing } from "./StackDrawing";
+import { WorkExplorer } from "./WorkExplorer";
 function Section({
   id,
   no,
@@ -102,7 +102,7 @@ export function Home() {
             </div>
             <Social />
           </div>
-          <StackDrawing />
+          <WorkExplorer />
         </div>
       </section>
       <Section id="about" no="01" title="About me">
