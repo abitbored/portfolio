@@ -75,3 +75,40 @@ test("unknown routes", async ({ page }) => {
     await expect(page.locator("h1")).toHaveText("Page not found");
   }
 });
+
+test("motion follows the visitor preference on home and project pages", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const cursor = page.locator(".role span");
+  await expect(cursor).toHaveCSS("animation-name", "cursor-pulse");
+  await expect(cursor).toHaveCSS("animation-iteration-count", "2");
+  await page.locator("#projects h2").scrollIntoViewIfNeeded();
+  await expect(page.locator("#projects .section-heading i")).toHaveCSS(
+    "animation-name",
+    "section-rule",
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(cursor).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".stack-layer").first()).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await page.goto("/projects/online-store-backend");
+  await page.locator(".diagram button").nth(1).click();
+  await expect(page.locator(".wire-active")).toHaveCount(3);
+  await expect(page.locator(".wire-active").first()).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await expect(page.locator(".component-description")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(page.locator(".wire-active").first()).toHaveCSS(
+    "animation-name",
+    "trace-wire",
+  );
+});

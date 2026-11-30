@@ -28,7 +28,11 @@ export function StackDrawing() {
           opacity=".7"
         />
         {[164, 117, 70].map((y, i) => (
-          <g key={y} transform={"translate(0 " + y + ")"}>
+          <g
+            className="stack-layer"
+            key={y}
+            transform={"translate(0 " + y + ")"}
+          >
             <path d="m61 24 120-57 120 57-120 58z" fill="var(--art-fill)" />
             <path
               d="m61 24 120 58 120-58v7L181 89 61 31z"

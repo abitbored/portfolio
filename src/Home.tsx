@@ -10,7 +10,7 @@ import {
   Mail,
 } from "lucide-react";
 import { Link } from "./PageLink";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { career, expertise, profile } from "./profile";
 import { projects } from "./projects";
 import { Tags } from "./Detail";
@@ -26,9 +26,22 @@ function Section({
   title: string;
   children: ReactNode;
 }) {
+  const heading = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = heading.current;
+    if (!element || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        element.classList.add("entered");
+        observer.disconnect();
+      }
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
   return (
     <section id={id} tabIndex={-1} className="section">
-      <div className="section-heading">
+      <div className="section-heading" ref={heading}>
         <span>{no} /</span>
         <h2>{title}</h2>
         <i />
@@ -67,7 +80,7 @@ export function Home() {
             <div className="prompt">&gt; whoami</div>
             <h1>{profile.name}</h1>
             <p className="role">
-              Software Engineer<span>_</span>
+              Software Engineer<span aria-hidden="true">_</span>
             </p>
             <p className="intro">
               I build reliable software, from backend services and web

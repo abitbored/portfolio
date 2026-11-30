@@ -23,11 +23,19 @@ export function Diagram({ project }: { project: Project }) {
                 project.nodes.findIndex((n) => n[0] === from) * 72 + 32;
               const y2 = project.nodes.findIndex((n) => n[0] === to) * 72 + 32;
               const x = 7 + index * 8;
+              const route = `M47 ${y1}H${x}V${y2}H46m-5 -4 5 4-5 4`;
               return (
-                <path
-                  key={from + to}
-                  d={`M47 ${y1}H${x}V${y2}H46m-5 -4 5 4-5 4`}
-                />
+                <g key={from + to}>
+                  <path d={route} className="wire-base" />
+                  {(from === id || to === id) && (
+                    <path
+                      key={id}
+                      d={route}
+                      pathLength="1"
+                      className="wire-active"
+                    />
+                  )}
+                </g>
               );
             })}
           </svg>
@@ -44,8 +52,10 @@ export function Diagram({ project }: { project: Project }) {
         </div>
         <aside aria-live="polite">
           <small>Selected component</small>
-          <h3>{selected[1]}</h3>
-          <p>{selected[3]}</p>
+          <div key={id} className="component-description">
+            <h3>{selected[1]}</h3>
+            <p>{selected[3]}</p>
+          </div>
         </aside>
       </div>
       <p className="legend">

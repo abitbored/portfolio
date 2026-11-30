@@ -560,12 +560,92 @@ footer span {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .stack-layer {
+    animation: stack-assemble 320ms ease-out backwards;
+    transition: translate 200ms ease-out;
+  }
+  .stack-layer:nth-of-type(2) {
+    animation-delay: 50ms;
+  }
+  .stack-layer:nth-of-type(3) {
+    animation-delay: 100ms;
+  }
+  @media (hover: hover) {
+    .stack-art:hover .stack-layer:first-of-type {
+      translate: 0 8px;
+    }
+    .stack-art:hover .stack-layer:last-of-type {
+      translate: 0 -8px;
+    }
+  }
+  .role span {
+    animation: cursor-pulse 850ms ease-in-out 2;
+  }
+  .section-heading.entered i {
+    transform-origin: left;
+    animation: section-rule 320ms ease-out;
+  }
+  .wire-active {
+    stroke-dasharray: 1;
+    animation: trace-wire 240ms ease-out;
+  }
+  .component-description {
+    animation: detail-enter 180ms ease-out;
+  }
+  .back svg,
+  .social svg {
+    transition: translate 180ms ease-out;
+  }
+  .project-row:focus-within .back svg,
+  .back:is(:hover, :focus-visible) svg,
+  .social a:is(:hover, :focus-visible) svg {
+    translate: 2px -2px;
+  }
   .cta {
     transition: transform 0.16s;
   }
   .cta:hover {
     transform: translateY(-1px);
   }
+}
+@keyframes stack-assemble {
+  from {
+    translate: 0 12px;
+    opacity: 0.45;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+@keyframes cursor-pulse {
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes section-rule {
+  from {
+    transform: scaleX(0.12);
+  }
+}
+@keyframes trace-wire {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes detail-enter {
+  from {
+    transform: translateY(4px);
+  }
+}
+.wire-base {
+  stroke: var(--control);
+}
+.wire-active {
+  stroke-width: 2.5;
 }
 .diagram-nodes {
   position: relative;
