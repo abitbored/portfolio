@@ -1,0 +1,8 @@
+SPEC.md
+.quality/
+.prerender/
+dist/
+test-results/
+playwright-report/
+node_modules/
+.env*.local
