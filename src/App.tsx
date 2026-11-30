@@ -81,11 +81,11 @@ function Header() {
           className={open ? "open" : ""}
           aria-label="Main navigation"
         >
-          {["About", "Experience", "Projects", "Contact"].map((label) => (
+          {["Work", "Experience", "Contact"].map((label) => (
             <Link
               onClick={() => setOpen(false)}
               key={label}
-              to={"/#" + label.toLowerCase()}
+              to={"/#" + (label === "Work" ? "projects" : label.toLowerCase())}
             >
               {label}
             </Link>

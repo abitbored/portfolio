@@ -67,7 +67,7 @@ test("mobile navigation, history, theme, reduced motion and widths", async ({
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.getByRole("link", { name: "Explore my work" }).click();
   await page
-    .getByRole("link", { name: "View case study: Online Store Backend" })
+    .getByRole("link", { name: "Inside the Online Store Backend" })
     .click();
   await expect(page.locator("h1")).toHaveText("Online Store Backend");
   await page.goBack();
@@ -88,7 +88,7 @@ test("unknown routes", async ({ page }) => {
   }
 });
 
-test("hero project explorer updates the flow and opens the matching case study", async ({
+test("professional project explorer updates the flow and opens the matching case study", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 680 });
@@ -99,7 +99,7 @@ test("hero project explorer updates the flow and opens the matching case study",
   for (const [label, node, title] of [
     ["Database", "Sanitization", "Database maintenance automation"],
     ["Workflow", "Repository event", "Development workflow automation"],
-    ["App", "Frontend", "EdTech application engineering"],
+    ["EdTech", "Frontend", "EdTech application engineering"],
   ]) {
     const choice = explorer.getByRole("button", { name: label, exact: true });
     await choice.focus();
@@ -201,14 +201,14 @@ test.describe("phone navigation", () => {
     await page.keyboard.press("Enter");
     await page.keyboard.press("Tab");
     await expect(
-      page.getByRole("navigation").getByRole("link", { name: "About" }),
+      page.getByRole("navigation").getByRole("link", { name: "Work" }),
     ).toBeFocused();
     await page
       .getByRole("navigation")
-      .getByRole("link", { name: "Projects" })
+      .getByRole("link", { name: "Work" })
       .tap();
     const study = page.getByRole("link", {
-      name: "View case study: Online Store Backend",
+      name: "Inside the Online Store Backend",
     });
     await study.tap();
     await page.locator(".diagram button").nth(1).tap();
@@ -224,20 +224,10 @@ test("motion follows the visitor preference on home and project pages", async ({
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const cursor = page.locator(".role span");
-  await expect(cursor).toHaveCSS("animation-name", "cursor-pulse");
-  await expect(cursor).toHaveCSS("animation-iteration-count", "2");
-  await page.locator("#projects h2").scrollIntoViewIfNeeded();
-  await expect(page.locator("#projects .section-heading i")).toHaveCSS(
-    "animation-name",
-    "section-rule",
-  );
+  const layer = page.locator(".stack-layer").first();
+  await expect(layer).toHaveCSS("animation-name", "stack-assemble");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(cursor).toHaveCSS("animation-name", "none");
-  await expect(page.locator(".stack-layer").first()).toHaveCSS(
-    "animation-name",
-    "none",
-  );
+  await expect(layer).toHaveCSS("animation-name", "none");
   await page.goto("/projects/online-store-backend");
   await page.locator(".diagram button").nth(1).click();
   await expect(page.locator(".wire-active")).toHaveCount(3);

@@ -1,69 +1,22 @@
 import { useState } from "react";
+import { productLookup } from "./productLookup";
 import { Diagram } from "./Diagram";
 import type { Project } from "./projects";
 
 const source =
   "https://github.com/abitbored/online-store/blob/0d2b8dba28b5d8a7bac5ccd37787da38d9fb8054";
-const sampleProduct = {
-  ID: 1,
-  CreatedAt: "2024-01-01T00:00:00Z",
-  UpdatedAt: "2024-01-01T00:00:00Z",
-  DeletedAt: null,
-  name: "Notebook",
-  description: "Squared paper",
-  price: 12000,
-  category: "stationery",
-  stock: 8,
-};
-interface Step {
-  node: string;
-  action: string;
-}
-function requestSteps(valid: boolean): Step[] {
-  return [
-    {
-      node: "client",
-      action: `Send GET /product/${valid ? "1" : "abc"} to the public product route.`,
-    },
-    {
-      node: "api",
-      action: valid
-        ? "Gin reads the path parameter. strconv.Atoi converts the text 1 to an integer."
-        : "Gin passes abc to the handler. strconv.Atoi returns a conversion error, so the handler returns immediately.",
-    },
-    ...(valid
-      ? [
-          {
-            node: "db",
-            action:
-              "GORM looks up product 1 in PostgreSQL. The sample row contains a notebook with eight units in stock.",
-          },
-          {
-            node: "api",
-            action:
-              "The handler serializes the product, including its embedded GORM model fields, as JSON.",
-          },
-        ]
-      : []),
-    {
-      node: "client",
-      action: valid
-        ? "Receive 200 OK and the product record shown above."
-        : "Receive 400 Bad Request and the JSON error shown above. This path performs no database lookup.",
-    },
-  ];
-}
-
 export function StoreWalkthrough({ project }: { project: Project }) {
   const [productId, setProductId] = useState("1");
   const [index, setIndex] = useState<number | null>(null);
-  const valid = productId === "1";
-  const steps = requestSteps(valid);
+  const { steps, status, response, request } = productLookup(productId);
+
   const step = index === null ? undefined : steps[index];
-  const status = valid ? "200 OK" : "400 Bad Request";
+
   return (
     <>
-      <h2>Design decision</h2>
+      <h2 id="handler" tabIndex={-1}>
+        Design decision
+      </h2>
       <h3>Parse the product ID before the lookup</h3>
       <p>
         A URL supplies text, while the product lookup takes an integer. The
@@ -103,19 +56,13 @@ export function StoreWalkthrough({ project }: { project: Project }) {
           <option value="abc">abc · Malformed ID</option>
         </select>
         <div className="request-line">
-          <code>GET /product/{productId}</code>
+          <code>{request}</code>
         </div>
         <p role="status">
           Response · <strong>{status}</strong>
         </p>
         <pre tabIndex={0} aria-label="JSON response">
-          <code>
-            {JSON.stringify(
-              valid ? sampleProduct : { error: "invalid id format" },
-              null,
-              2,
-            )}
-          </code>
+          <code>{JSON.stringify(response, null, 2)}</code>
         </pre>
       </section>
       <h2>Follow the request</h2>
