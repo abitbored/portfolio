@@ -1,0 +1,77 @@
+import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { projects } from "../src/projects";
+for (const project of projects)
+  test(
+    "direct page and diagram: " + project.title,
+    async ({ page, request }) => {
+      const path = "/projects/" + project.slug;
+      expect(await (await request.get(path)).text()).toContain(
+        "<h1>" + project.title + "</h1>",
+      );
+      const errors: string[] = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.goto(path);
+      await page.reload();
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+        project.title,
+      );
+      const nodes = page.locator(".diagram button");
+      await nodes.nth(1).focus();
+      await page.keyboard.press("Enter");
+      await expect(page.locator("aside h3")).toHaveText(project.nodes[1][1]);
+      await nodes.first().click();
+      await expect(page.locator("aside h3")).toHaveText(project.nodes[0][1]);
+      await page.getByText("Read diagram as text").click();
+      await expect(page.locator("details")).toHaveAttribute("open", "");
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(320);
+      expect(errors).toEqual([]);
+    },
+  );
+for (const path of ["/", "/projects/online-store-backend"])
+  test("accessibility in both themes " + path, async ({ page }) => {
+    await page.goto(path);
+    for (const light of [false, true]) {
+      if (light)
+        await page.getByRole("button", { name: "Light theme" }).click();
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    }
+  });
+test("mobile navigation, history, theme, reduced motion and widths", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 850 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
+  await page.getByRole("button", { name: "Light theme" }).click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("link", { name: "Explore my work" }).click();
+  await page
+    .getByRole("link", { name: "View case study: Online Store Backend" })
+    .click();
+  await expect(page.locator("h1")).toHaveText("Online Store Backend");
+  await page.goBack();
+  await expect(page).toHaveURL(/#projects$/);
+  await page.goForward();
+  await page.getByRole("link", { name: "Back to selected work" }).click();
+  await expect(page.locator("#projects")).toBeFocused();
+});
+test("unknown routes", async ({ page }) => {
+  for (const path of ["/missing", "/projects/unknown"]) {
+    expect((await page.goto(path))?.status()).toBe(404);
+    await expect(page.locator("h1")).toHaveText("Page not found");
+  }
+});

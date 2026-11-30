@@ -1,0 +1,71 @@
+import { useState } from "react";
+import type { Project } from "./projects";
+export function Diagram({ project }: { project: Project }) {
+  const [id, setId] = useState(project.nodes[0][0]);
+  const selected = project.nodes.find((n) => n[0] === id) ?? project.nodes[0];
+  const label = (key: string) => project.nodes.find((n) => n[0] === key)?.[1];
+  return (
+    <figure className="diagram">
+      <figcaption>
+        Conceptual architecture — simplified illustration, not a production
+        topology.
+      </figcaption>
+      <div className="diagram-body">
+        <div className="diagram-nodes">
+          <svg
+            className="diagram-wires"
+            viewBox={`0 0 48 ${project.nodes.length * 72}`}
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            {project.edges.map(([from, to], index) => {
+              const y1 =
+                project.nodes.findIndex((n) => n[0] === from) * 72 + 32;
+              const y2 = project.nodes.findIndex((n) => n[0] === to) * 72 + 32;
+              const x = 7 + index * 8;
+              return (
+                <path
+                  key={from + to}
+                  d={`M47 ${y1}H${x}V${y2}H46m-5 -4 5 4-5 4`}
+                />
+              );
+            })}
+          </svg>
+          {project.nodes.map(([key, name, kind]) => (
+            <button
+              key={key}
+              aria-pressed={key === selected[0]}
+              onClick={() => setId(key)}
+            >
+              <small>{kind}</small>
+              {name}
+            </button>
+          ))}
+        </div>
+        <aside aria-live="polite">
+          <small>Selected component</small>
+          <h3>{selected[1]}</h3>
+          <p>{selected[3]}</p>
+        </aside>
+      </div>
+      <p className="legend">
+        Legend · Boxes represent components. Arrows describe relationships.
+      </p>
+      <ul>
+        {project.edges.map(([a, b, reln]) => (
+          <li key={a + b}>
+            {label(a)} → {label(b)} <span>· {reln}</span>
+          </li>
+        ))}
+      </ul>
+      <details>
+        <summary>Read diagram as text</summary>
+        {project.nodes.map(([key, name, , description]) => (
+          <p key={key}>
+            <strong>{name}</strong> · {description}
+          </p>
+        ))}
+      </details>
+    </figure>
+  );
+}
