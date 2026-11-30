@@ -853,3 +853,104 @@ nav a {
     padding: 0;
   }
 }
+/* A dyed binding surrounds the ruled writing surface on every route. */
+:root {
+  --binding: #352041;
+  --folio: #291e33;
+  --folio-edge: #9d805b;
+  --wash: #442d50;
+  --margin-width: clamp(15px, 2.3vw, 30px);
+}
+:root[data-theme="light"] {
+  --binding: #59356c;
+  --folio: #f8efde;
+  --folio-edge: #ad8656;
+  --wash: #ecdfce;
+}
+body {
+  background:
+    url("/ornament/binding.svg") center top / 72px 86.4px repeat,
+    var(--binding);
+}
+#main {
+  position: relative;
+  display: flow-root;
+  min-height: 65vh;
+  width: min(calc(100% - clamp(16px, 8vw, 144px)), 1260px);
+  margin: clamp(12px, 2vw, 32px) auto;
+  padding-inline: var(--margin-width);
+  border: 1px solid var(--folio-edge);
+  border-block-width: 3px;
+  border-block-style: double;
+  background:
+    linear-gradient(105deg, var(--wash), transparent 28%) top left / 100% 34rem
+      no-repeat,
+    linear-gradient(
+      90deg,
+      transparent 94%,
+      color-mix(in srgb, var(--folio-edge) 8%, transparent)
+    ),
+    var(--folio);
+  box-shadow:
+    0 4px 0 -2px var(--folio),
+    0 5px var(--folio-edge),
+    0 12px 28px #170b2390;
+}
+#main::before,
+#main::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset-block: 0;
+  width: var(--margin-width);
+  border-inline: 1px solid
+    color-mix(in srgb, var(--folio-edge) 58%, transparent);
+  background:
+    url("/ornament/vine.svg") top center / 100% auto repeat-y,
+    color-mix(in srgb, var(--binding) 12%, transparent);
+}
+#main::before {
+  left: 0;
+}
+#main::after {
+  right: 0;
+  transform: scaleX(-1);
+}
+header,
+footer {
+  background-color: var(--bg);
+  border-color: var(--folio-edge);
+}
+footer {
+  margin-top: 0;
+}
+.notebook-intro {
+  border-top: 1px solid transparent;
+}
+@media (max-width: 680px) {
+  :root {
+    --margin-width: 8px;
+  }
+  #main {
+    width: calc(100% - 12px);
+    margin: 8px auto 14px;
+  }
+  #main::before,
+  #main::after {
+    background-size: 12px 48px;
+  }
+  #main .wrap {
+    width: calc(100% - 24px);
+  }
+}
+@media (forced-colors: active) {
+  body,
+  #main {
+    background: Canvas;
+    box-shadow: none;
+  }
+  #main::before,
+  #main::after {
+    display: none;
+  }
+}
