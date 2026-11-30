@@ -282,6 +282,14 @@ footer {
   padding-top: clamp(58px, 7vw, 96px);
   scroll-margin-top: 60px;
 }
+.section:focus {
+  outline: none;
+}
+.section:focus-visible > .section-heading h2 {
+  text-decoration: underline;
+  text-decoration-color: var(--focus);
+  text-underline-offset: 0.18em;
+}
 .section-heading {
   gap: 14px;
   margin-bottom: 26px;

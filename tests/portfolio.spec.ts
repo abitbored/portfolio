@@ -68,6 +68,11 @@ test("mobile navigation, history, theme, reduced motion and widths", async ({
   await page.goForward();
   await page.getByRole("link", { name: "Back to selected work" }).click();
   await expect(page.locator("#projects")).toBeFocused();
+  await expect(page.locator("#projects")).toHaveCSS("outline-style", "none");
+  await page.keyboard.press("Tab");
+  const firstProject = page.locator("#projects a").first();
+  await expect(firstProject).toBeFocused();
+  await expect(firstProject).toHaveCSS("outline-style", "solid");
 });
 test("unknown routes", async ({ page }) => {
   for (const path of ["/missing", "/projects/unknown"]) {
