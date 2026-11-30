@@ -493,6 +493,72 @@ footer span {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.store-example,
+.request-guide {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 10px;
+  padding: clamp(16px, 3vw, 24px);
+}
+.store-example label {
+  display: block;
+  margin-top: 16px;
+  font-weight: 600;
+}
+.store-example select,
+.guide-controls button {
+  background: var(--raised);
+  color: var(--text);
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  min-height: 44px;
+  padding: 6px 12px;
+  max-width: 100%;
+}
+.guide-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.guide-controls button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.request-line,
+.store-example pre {
+  font-family: var(--mono);
+  background: var(--bg);
+  padding: 12px;
+  border-radius: 6px;
+}
+.request-line,
+.store-example pre,
+.request-guide details,
+.request-guide p,
+.source-links {
+  margin-top: 12px;
+}
+.store-example pre {
+  overflow-x: auto;
+  font-size: 0.875rem;
+}
+.store-example strong,
+.source-links a,
+.request-guide summary {
+  color: var(--accent);
+}
+.source-links a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.request-guide ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  color: var(--muted);
+}
+.request-guide li {
+  margin-top: 8px;
+}
 .shipping-note ol {
   list-style: decimal;
   padding-left: 1.5em;

@@ -24,7 +24,10 @@ for (const project of projects)
       await nodes.first().click();
       await expect(page.locator("aside h3")).toHaveText(project.nodes[0][1]);
       await page.getByText("Read diagram as text").click();
-      await expect(page.locator("details")).toHaveAttribute("open", "");
+      await expect(page.locator(".diagram details")).toHaveAttribute(
+        "open",
+        "",
+      );
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBe(320);
@@ -83,6 +86,60 @@ test("unknown routes", async ({ page }) => {
     expect((await page.goto(path))?.status()).toBe(404);
     await expect(page.locator("h1")).toHaveText("Page not found");
   }
+});
+
+test("store examples follow the matching request path on a phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 680 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/projects/online-store-backend");
+  const selected = page.locator(".diagram button[aria-pressed=true]");
+  const response = page.locator(".store-example pre");
+  const example = JSON.parse(await response.innerText());
+  expect(example).toMatchObject({
+    ID: 1,
+    name: "Notebook",
+    stock: 8,
+    DeletedAt: null,
+  });
+  await expect(page.getByRole("status")).toContainText("200 OK");
+  const start = page.getByRole("button", { name: "Follow this request" });
+  const next = page.getByRole("button", { name: "Next", exact: true });
+  await start.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Previous" })).toBeDisabled();
+  for (const label of [
+    "Go / Gin API",
+    "PostgreSQL",
+    "Go / Gin API",
+    "API client",
+  ]) {
+    await next.click();
+    await expect(selected).toContainText(label);
+  }
+  await expect(next).toBeDisabled();
+  await page.getByRole("button", { name: "Previous" }).click();
+  await expect(selected).toContainText("Go / Gin API");
+  await page.getByLabel("Product ID").selectOption("abc");
+  await expect(start).toBeVisible();
+  await expect(page.getByRole("status")).toContainText("400 Bad Request");
+  expect(JSON.parse(await response.innerText())).toEqual({
+    error: "invalid id format",
+  });
+  await start.click();
+  await next.click();
+  await next.click();
+  await expect(next).toBeDisabled();
+  await expect(page.locator(".request-guide")).toContainText("Step 3 of 3");
+  await page.locator(".diagram button").last().click();
+  await expect(start).toBeVisible();
+  await expect(selected).toContainText("JWT authentication");
+  await page.getByText("Read the request sequence").click();
+  await expect(page.locator(".request-guide li")).toHaveCount(3);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
 });
 
 test("footer opens the pre-rendered engineering note on mobile", async ({
