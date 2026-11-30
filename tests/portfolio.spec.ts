@@ -68,12 +68,50 @@ test("mobile navigation, history, theme, reduced motion and widths", async ({
   await page.goForward();
   await page.getByRole("link", { name: "Back to selected work" }).click();
   await expect(page.locator("#projects")).toBeFocused();
+  await expect(page.locator("#projects")).toHaveCSS("outline-style", "none");
+  await page.keyboard.press("Tab");
+  const firstProject = page.locator("#projects a").first();
+  await expect(firstProject).toBeFocused();
+  await expect(firstProject).toHaveCSS("outline-style", "solid");
 });
 test("unknown routes", async ({ page }) => {
   for (const path of ["/missing", "/projects/unknown"]) {
     expect((await page.goto(path))?.status()).toBe(404);
     await expect(page.locator("h1")).toHaveText("Page not found");
   }
+});
+
+test.describe("phone navigation", () => {
+  test.use({
+    viewport: { width: 320, height: 568 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  test("opens a case study by touch and keeps menu links keyboard reachable", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const menu = page.getByRole("button", { name: "Open menu" });
+    await menu.focus();
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+    await expect(
+      page.getByRole("navigation").getByRole("link", { name: "About" }),
+    ).toBeFocused();
+    await page
+      .getByRole("navigation")
+      .getByRole("link", { name: "Projects" })
+      .tap();
+    const study = page.getByRole("link", {
+      name: "View case study: Online Store Backend",
+    });
+    await study.tap();
+    await page.locator(".diagram button").nth(1).tap();
+    await expect(page.locator("aside h3")).toHaveText("Go / Gin API");
+    await page.getByRole("link", { name: "Back to selected work" }).tap();
+    await expect(page.locator("#projects")).toBeFocused();
+    await expect(page.locator("#projects")).toHaveCSS("outline-style", "none");
+  });
 });
 
 test("motion follows the visitor preference on home and project pages", async ({

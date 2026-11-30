@@ -58,6 +58,17 @@ function Header() {
         <Link className="brand" to="/" aria-label="Abi home">
           <b>~/</b>abi
         </Link>
+
+        <button
+          ref={trigger}
+          className="icon menu"
+          aria-expanded={open}
+          aria-controls="navigation"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
         <nav
           id="navigation"
           className={open ? "open" : ""}
@@ -80,16 +91,6 @@ function Header() {
           aria-pressed={light}
         >
           {light ? <Moon /> : <Sun />}
-        </button>
-        <button
-          ref={trigger}
-          className="icon menu"
-          aria-expanded={open}
-          aria-controls="navigation"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X /> : <Menu />}
         </button>
       </div>
     </header>
