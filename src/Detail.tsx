@@ -38,14 +38,6 @@ export function Detail() {
       <h1>{project.title}</h1>
       <p className="lead">{project.summary}</p>
       <Tags values={project.tech} />
-      <h2>Context</h2>
-      <p>{project.context}</p>
-      <h2>My contributions</h2>
-      <ul>
-        {project.contributions.map((c) => (
-          <li key={c}>{c}</li>
-        ))}
-      </ul>
       {project.slug === "online-store-backend" ? (
         <StoreWalkthrough project={project} />
       ) : (
