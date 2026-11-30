@@ -862,14 +862,12 @@ nav a {
   --binding: #352041;
   --folio: #291e33;
   --folio-edge: #9d805b;
-  --wash: #442d50;
   --margin-width: clamp(9px, 1vw, 14px);
 }
 :root[data-theme="light"] {
   --binding: #59356c;
   --folio: #f8efde;
   --folio-edge: #ad8656;
-  --wash: #ecdfce;
 }
 body {
   background:
@@ -887,8 +885,6 @@ body {
   border-block-width: 3px;
   border-block-style: double;
   background:
-    linear-gradient(105deg, var(--wash), transparent 28%) top left / 100% 34rem
-      no-repeat,
     linear-gradient(
       90deg,
       transparent 94%,
