@@ -1,23 +1,25 @@
 @import "tailwindcss";
+@import "@fontsource/germania-one/latin-400.css";
 @import "@fontsource/spectral/latin-400.css";
 @import "@fontsource/source-sans-3/latin-400.css";
 @import "@fontsource/source-sans-3/latin-600.css";
 :root {
   color-scheme: dark;
-  --bg: #1d201d;
-  --surface: #242823;
-  --raised: #30352e;
-  --border: #565747;
-  --control: #969383;
-  --text: #eee4cd;
-  --muted: #c8c4b4;
-  --accent: #e2bd79;
-  --strong: #813c32;
-  --hover: #813c32;
-  --focus: #ffd896;
+  --bg: #261c30;
+  --surface: #30233b;
+  --raised: #3d2e49;
+  --border: #65506f;
+  --control: #a78cae;
+  --text: #f5ebdb;
+  --muted: #d4c6d4;
+  --accent: #dbb5ee;
+  --strong: #653779;
+  --hover: #653779;
+  --focus: #f3cd94;
   --on: #fff;
-  --art-fill: #35382e;
+  --art-fill: #48334e;
   --mono: "JetBrains Mono", Consolas, monospace;
+  --title: "Germania One", "Spectral", Georgia, serif;
   --display: "Spectral", Georgia, serif;
   font-family: "Source Sans 3", "Segoe UI", sans-serif;
   background: var(--bg);
@@ -25,18 +27,18 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f4ecd9;
-  --surface: #f8f1e2;
-  --raised: #ece1c8;
-  --border: #c9bca4;
-  --control: #786c55;
-  --text: #25231e;
-  --muted: #5b5446;
-  --accent: #813c32;
-  --strong: #813c32;
-  --hover: #6c3329;
-  --focus: #813c32;
-  --art-fill: #e8dcc1;
+  --bg: #f6eedf;
+  --surface: #faf4ea;
+  --raised: #ede2e6;
+  --border: #ccbac9;
+  --control: #826786;
+  --text: #322339;
+  --muted: #645367;
+  --accent: #653779;
+  --strong: #653779;
+  --hover: #4c275e;
+  --focus: #653779;
+  --art-fill: #e9dce9;
 }
 * {
   box-sizing: border-box;
@@ -803,6 +805,8 @@ nav a {
   font-weight: 400;
 }
 .reading h1 {
+  font-family: var(--title);
+  letter-spacing: -0.012em;
   font-size: clamp(2.6rem, 6vw, 4.6rem);
   line-height: 1.02;
 }
@@ -851,5 +855,101 @@ nav a {
     color: LinkText;
     background: none;
     padding: 0;
+  }
+}
+/* A dyed binding surrounds the ruled writing surface on every route. */
+:root {
+  --binding: #352041;
+  --folio: #291e33;
+  --folio-edge: #9d805b;
+  --margin-width: clamp(9px, 1vw, 14px);
+}
+:root[data-theme="light"] {
+  --binding: #59356c;
+  --folio: #f8efde;
+  --folio-edge: #ad8656;
+}
+body {
+  background:
+    url("/ornament/binding.svg") center top / 72px 86.4px repeat,
+    var(--binding);
+}
+#main {
+  position: relative;
+  display: flow-root;
+  min-height: 65vh;
+  width: min(calc(100% - clamp(16px, 8vw, 144px)), 1260px);
+  margin: clamp(12px, 2vw, 32px) auto;
+  padding-inline: var(--margin-width);
+  border: 1px solid var(--folio-edge);
+  border-block-width: 3px;
+  border-block-style: double;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 94%,
+      color-mix(in srgb, var(--folio-edge) 8%, transparent)
+    ),
+    var(--folio);
+  box-shadow:
+    0 4px 0 -2px var(--folio),
+    0 5px var(--folio-edge),
+    0 12px 28px #170b2390;
+}
+#main::before,
+#main::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset-block: 0;
+  width: var(--margin-width);
+  border-inline: 1px solid
+    color-mix(in srgb, var(--folio-edge) 58%, transparent);
+  background: linear-gradient(
+    90deg,
+    transparent 45%,
+    color-mix(in srgb, var(--folio-edge) 38%, transparent) 45% 53%,
+    transparent 53%
+  );
+}
+#main::before {
+  left: 0;
+}
+#main::after {
+  right: 0;
+  transform: scaleX(-1);
+}
+header,
+footer {
+  background-color: var(--bg);
+  border-color: var(--folio-edge);
+}
+footer {
+  margin-top: 0;
+}
+.notebook-intro {
+  border-top: 1px solid transparent;
+}
+@media (max-width: 680px) {
+  :root {
+    --margin-width: 8px;
+  }
+  #main {
+    width: calc(100% - 12px);
+    margin: 8px auto 14px;
+  }
+  #main .wrap {
+    width: calc(100% - 24px);
+  }
+}
+@media (forced-colors: active) {
+  body,
+  #main {
+    background: Canvas;
+    box-shadow: none;
+  }
+  #main::before,
+  #main::after {
+    display: none;
   }
 }

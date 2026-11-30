@@ -71,7 +71,8 @@
 .journal-section > h2,
 .contact-line h2 {
   font-size: clamp(2.1rem, 4vw, 3.2rem);
-  letter-spacing: -0.05em;
+  font-family: var(--title);
+  letter-spacing: 0;
   margin-bottom: 24px;
 }
 .work-spread,
@@ -198,74 +199,38 @@
   line-height: 1.6;
   margin-bottom: 1.4rem;
 }
-.career-plot {
-  margin: 0;
-  padding: clamp(18px, 3vw, 38px);
-  background: var(--surface);
-  border-block: 1px solid var(--control);
-}
-.career-plot figcaption {
-  font: italic 1.7rem/1.25 var(--display);
-  margin-bottom: 24px;
-}
-.plot-years,
-.career-plot time {
-  font: 0.78rem/1.5 var(--mono);
-  color: var(--muted);
-}
-.plot-years {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--control);
-  padding-bottom: 5px;
-}
-.career-plot ul {
+.career-record {
   list-style: none;
-  background: repeating-linear-gradient(
-    to right,
-    var(--border) 0 1px,
-    transparent 1px 16.6%
-  );
-  padding-block: 10px;
+  max-width: 54rem;
 }
-.career-plot a {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 0 14px;
+.career-record > li {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1.4rem;
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 0;
 }
-.career-plot a::after {
-  content: "";
-  position: absolute;
-  bottom: 4px;
-  left: var(--start, 0%);
-  width: var(--duration, 66.6%);
-  height: 4px;
-  background: var(--accent);
+.career-record .record-date {
+  font: 400 1.2rem/1.5 var(--display);
+  color: var(--accent);
+  font-variant-numeric: lining-nums tabular-nums;
 }
-.career-plot li:nth-child(2) {
-  --start: 48%;
-  --duration: 8%;
+.career-record h3 {
+  font: 400 clamp(1.45rem, 2.2vw, 2rem)/1.2 var(--display);
+  margin-bottom: 4px;
 }
-.career-plot li:nth-child(3) {
-  --start: 79%;
-  --duration: 21%;
+.capstone-note {
+  margin-top: 1.1rem;
+  border-inline-start: 2px solid var(--folio-edge);
+  padding-inline-start: 1rem;
 }
-.career-plot a:hover span,
-.career-plot a:focus-visible span {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.capstone-note h4 {
+  font: 400 1.3rem/1.4 var(--display);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .career-plot a::after {
-    transform-origin: left;
-    transition: transform 0.2s ease;
-  }
-  .career-plot a:hover::after,
-  .career-plot a:focus-visible::after {
-    transform: scaleY(2);
+@container (max-width: 560px) {
+  .career-record > li {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
   }
 }
 .demo-buttons {
@@ -308,7 +273,7 @@
   text-underline-offset: 4px;
 }
 .notebook-intro {
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.16fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: clamp(12px, 3vw, 48px);
   padding: clamp(44px, 6vw, 92px) 0;
 }
@@ -319,9 +284,10 @@
   letter-spacing: 0.035em;
 }
 .byline h1 {
+  font-family: var(--title);
   font-size: clamp(3.2rem, 5.9vw, 5.65rem);
-  letter-spacing: -0.065em;
-  max-width: 12ch;
+  letter-spacing: -0.015em;
+  max-width: 16ch;
 }
 .intro-copy {
   max-width: 43ch;
@@ -330,47 +296,6 @@
   background: var(--accent);
   color: var(--bg);
   border-radius: 1px;
-}
-.gatehouse {
-  position: relative;
-  isolation: isolate;
-  background: var(--bg);
-  width: 100%;
-  aspect-ratio: 3/2;
-}
-.gatehouse img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  /* Map the scan’s pale paper to white before turning the ink into light. */
-  filter: grayscale(1) contrast(1.16) invert(1) sepia(0.65) brightness(0.94);
-  mix-blend-mode: screen;
-}
-
-[data-theme="light"] .gatehouse img {
-  mix-blend-mode: multiply;
-  /* White contributes nothing under multiply, so the page supplies the paper. */
-  filter: sepia(0.23) contrast(1.22);
-}
-.pennant {
-  position: absolute;
-  left: 81.38%;
-  top: 2.85%;
-  width: 3.5%;
-  height: 2%;
-  background: var(--accent);
-  clip-path: polygon(0 0, 100% 35%, 0 100%);
-  transform-origin: left;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .notebook-intro:has(.intro-actions a:is(:hover, :focus-visible)) .pennant {
-    animation: pennant-stir 0.75s ease-in-out 2 alternate;
-  }
-}
-@keyframes pennant-stir {
-  50% {
-    transform: skewY(13deg) scaleX(0.88);
-  }
 }
 .journal-section {
   position: relative;
@@ -395,23 +320,146 @@
   color: var(--accent);
   flex-shrink: 0;
 }
-.career-plot {
-  margin-bottom: 28px;
-}
+
 @container (max-width:780px) {
   .notebook-intro {
     grid-template-columns: 1fr;
     padding: 32px 0;
     gap: 12px;
   }
-  .gatehouse {
-    max-width: 540px;
-    justify-self: center;
-  }
   .byline h1 {
     max-width: 14ch;
   }
   .intro-copy {
     margin-bottom: 1rem;
+  }
+}
+/* A dyed cover faces a lighter contents leaf, like the opening of a bound journal. */
+.notebook-intro {
+  padding: 0;
+  margin-block: clamp(18px, 3vw, 44px);
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+  gap: 0;
+  align-items: stretch;
+  border: 1px solid var(--folio-edge);
+}
+.byline {
+  color: #fff2da;
+  background: linear-gradient(110deg, #603575, #452253 77%, #341b42);
+  border-inline-end: 3px double #ac8c68;
+  padding: clamp(24px, 4vw, 60px);
+}
+.notebook .byline .occupation {
+  color: #efcfff;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+}
+.byline h1 {
+  max-width: 13ch;
+  margin-block: 20px;
+  line-height: 0.99;
+}
+.byline .intro-copy {
+  color: #f6e8f2;
+  max-width: 39ch;
+  font-size: 1.12rem;
+}
+.byline .intro-actions a:first-child {
+  color: #39203f;
+  background: #f2dfb9;
+}
+.byline .intro-actions a:not(:first-child) {
+  color: #fff2da;
+}
+.contents-leaf {
+  background: linear-gradient(90deg, #cfbdb0, #eadcc6 4%, #f0e4d1 25%, #ebddc7);
+  color: #36243a;
+  padding: clamp(22px, 3.2vw, 48px);
+  align-content: center;
+}
+.contents-leaf h2 {
+  font: 400 clamp(1.8rem, 3vw, 2.85rem)/1.1 var(--display);
+  margin: 0 0 20px;
+  color: #452950;
+}
+.contents-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid #927d89;
+}
+.contents-tabs button {
+  color: #503450;
+  min-height: 44px;
+  padding: 4px clamp(8px, 1vw, 15px);
+  border-bottom: 3px solid transparent;
+}
+.contents-tabs button[aria-pressed="true"] {
+  border-color: #63326e;
+  font-weight: 600;
+  background: #e1cfdc;
+}
+.contents-list {
+  list-style: none;
+  margin: 0;
+  min-height: 13.6rem;
+}
+.contents-list li {
+  border-bottom: 1px solid #bcabb3;
+}
+.contents-list a {
+  min-height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #44274e;
+}
+.contents-list strong {
+  display: block;
+  font: 400 clamp(1.17rem, 1.8vw, 1.55rem)/1.2 var(--display);
+}
+.contents-list small {
+  display: block;
+  line-height: 1.45;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: #614f60;
+}
+.contents-list a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.contents-leaf :focus-visible {
+  outline-color: #602d73;
+}
+.index-note {
+  padding: clamp(17px, 2.7vw, 32px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--folio-edge);
+}
+@container (max-width:780px) {
+  .notebook-intro {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-block: 16px 28px;
+    padding: 0;
+  }
+  .byline {
+    padding: clamp(16px, 4vw, 28px);
+    border-inline-end: 0;
+    border-bottom: 3px double #ac8c68;
+  }
+  .byline h1 {
+    font-size: clamp(2.6rem, 10vw, 4rem);
+  }
+  .contents-leaf {
+    padding: 18px;
+  }
+  .contents-leaf h2 {
+    margin-bottom: 8px;
+  }
+  .contents-list {
+    min-height: 0;
   }
 }

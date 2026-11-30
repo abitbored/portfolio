@@ -1,4 +1,4 @@
-# Abi’s illustrated field journal
+# Abi’s field journal
 
 Abimanyu Wahyu Palagan’s English-language engineering portfolio. React, strict TypeScript, React Router, Vite, and Tailwind CSS produce a static site with a pre-rendered homepage, five case studies, and an engineering note.
 
@@ -20,7 +20,7 @@ Run `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm test`, `np
 
 ## Release
 
-The gatehouse illustration was generated for this portfolio. Spectral and Source Sans 3 are self-hosted through Fontsource under the SIL Open Font License. The licenses are in public/licenses/.
+Germania One, Spectral, and Source Sans 3 are self-hosted through Fontsource under the SIL Open Font License. The licenses are in public/licenses/.
 
 ### Measurements from the previous design
 
