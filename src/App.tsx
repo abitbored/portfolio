@@ -6,7 +6,6 @@ import { Home } from "./Home";
 import { Detail, Missing } from "./Detail";
 import { getProject } from "./projects";
 import { profile } from "./profile";
-import { ShippingNote, shippingNote } from "./ShippingNote";
 function Wordmark() {
   return (
     <Link className="brand" to="/" aria-label="Abi home">
@@ -16,12 +15,6 @@ function Wordmark() {
 }
 
 export function metadata(path: string) {
-  if (path.replace(/\/$/, "") === shippingNote.path) {
-    return {
-      title: shippingNote.title + " | " + profile.name,
-      description: shippingNote.description,
-    };
-  }
   const project = getProject(
     path.replace(/^\/projects\//, "").replace(/\/$/, ""),
   );
@@ -143,7 +136,6 @@ export function App() {
       <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path={shippingNote.path} element={<ShippingNote />} />
           <Route path="/projects/:slug" element={<Detail />} />
           <Route path="*" element={<Missing />} />
         </Routes>
@@ -155,7 +147,6 @@ export function App() {
             © {new Date().getFullYear()} {profile.name}
           </span>
           <a href={profile.github}>GitHub</a>
-          <Link to={shippingNote.path}>{shippingNote.title}</Link>
           <a href={profile.linkedin}>LinkedIn</a>
         </div>
       </footer>

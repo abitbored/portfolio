@@ -153,17 +153,6 @@
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
-@container (min-width: 781px) {
-  .index-note {
-    grid-row: span 2;
-    border-right: 1px solid var(--border);
-    padding-right: clamp(24px, 5vw, 72px);
-  }
-  .index-note h3 {
-    font-size: clamp(2rem, 3.4vw, 3.2rem);
-    line-height: 1.08;
-  }
-}
 @container (max-width: 780px) {
   .notebook-intro,
   .work-spread,
@@ -232,45 +221,6 @@
     grid-template-columns: 1fr;
     gap: 0.25rem;
   }
-}
-.demo-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 14px 0;
-}
-.demo-buttons button {
-  min-height: 44px;
-  padding: 6px 12px;
-  border: 1px solid var(--control);
-  border-radius: 3px;
-}
-.focus-sample {
-  border: 1px solid var(--border);
-  padding: 14px 18px;
-  background: var(--surface);
-}
-.focus-sample strong {
-  display: block;
-  font-family: var(--display);
-  font-size: 1.35rem;
-}
-.focus-sample a {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--accent);
-  min-height: 44px;
-  text-decoration: underline;
-}
-.notebook .focus-sample.old-focus:focus {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-}
-.focus-sample:not(.old-focus):focus strong {
-  text-decoration: underline;
-  text-decoration-color: var(--focus);
-  text-underline-offset: 4px;
 }
 .notebook-intro {
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -431,12 +381,6 @@
 }
 .contents-leaf :focus-visible {
   outline-color: #602d73;
-}
-.index-note {
-  padding: clamp(17px, 2.7vw, 32px);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--folio-edge);
 }
 @container (max-width:780px) {
   .notebook-intro {
