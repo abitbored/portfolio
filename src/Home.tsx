@@ -1,205 +1,168 @@
-import {
-  ArrowDownRight,
-  ArrowUpRight,
-  Braces,
-  Layers,
-  Workflow,
-  MapPin,
-  Download,
-  Terminal,
-  Mail,
-} from "lucide-react";
+import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import { Link } from "./PageLink";
-import { useEffect, useRef, type ReactNode } from "react";
 import { career, expertise, profile } from "./profile";
-import { projects } from "./projects";
-import { Tags } from "./Detail";
+import { getProject } from "./projects";
 import { WorkExplorer } from "./WorkExplorer";
-function Section({
-  id,
-  no,
-  title,
-  children,
-}: {
-  id: string;
-  no: string;
-  title: string;
-  children: ReactNode;
-}) {
-  const heading = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const element = heading.current;
-    if (!element || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        element.classList.add("entered");
-        observer.disconnect();
-      }
-    });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-  return (
-    <section id={id} tabIndex={-1} className="section">
-      <div className="section-heading" ref={heading}>
-        <span>{no} /</span>
-        <h2>{title}</h2>
-        <i />
-      </div>
-      {children}
-    </section>
-  );
-}
-function Social() {
-  return (
-    <div className="social">
-      <a href={profile.github}>
-        GitHub <ArrowUpRight />
-      </a>
-      <a href={profile.linkedin}>
-        LinkedIn <ArrowUpRight />
-      </a>
-    </div>
-  );
-}
+import { LookupFigure } from "./LookupFigure";
+import "./notebook.css";
+
+const contributions = [
+  [
+    "edtech-platform-engineering",
+    "Developed backend features for an education platform and contributed to its Angular frontend.",
+    "Explore the EdTech contribution",
+  ],
+  [
+    "database-maintenance-automation",
+    "Automated database sanitization for maintenance work using Jenkins.",
+    "See the Jenkins sanitization flow",
+  ],
+  [
+    "development-workflow-automation",
+    "Developed and maintained GitHub Actions workflows for the development team.",
+    "Explore development workflows",
+  ],
+] as const;
+
 export function Home() {
+  const [job, cohort] = career;
   return (
-    <div className="wrap">
-      <section className="terminal">
-        <div className="titlebar">
-          <div className="dots" aria-hidden="true">
-            <i />
-            <i />
-            <i />
+    <div className="wrap notebook">
+      <section id="about" tabIndex={-1} className="notebook-intro">
+        <div className="byline">
+          <p className="occupation">{profile.role}</p>
+          <h1>{profile.name}</h1>
+          <p className="standfirst">
+            I’m a backend-focused engineer based in Yogyakarta. At Zettabyte, I
+            worked on education software, contributed to its Angular frontend,
+            and automated database maintenance with Jenkins.
+          </p>
+          <p className="location">
+            <MapPin size={14} />
+            {profile.location} · Open to relocation
+          </p>
+          <div className="intro-actions">
+            <Link to="/#projects">
+              Explore my work <ArrowDown size={16} />
+            </Link>
+            {__HAS_RESUME__ && (
+              <a href="/resume/abimanyu-wahyu-palagan.pdf" download>
+                Download résumé
+              </a>
+            )}
+            <a href={"mailto:" + profile.email}>
+              Email me <ArrowUpRight size={15} />
+            </a>
           </div>
-          <span>abi@portfolio: ~</span>
-          <Terminal size={14} aria-hidden="true" />
         </div>
-        <div className="hero">
-          <div>
-            <div className="prompt">&gt; whoami</div>
-            <h1>{profile.name}</h1>
-            <p className="role">
-              Software Engineer<span aria-hidden="true">_</span>
-            </p>
-            <p className="intro">
-              I build reliable software, from backend services and web
-              applications to automated development workflows.
-            </p>
-            <p className="location">
-              <MapPin size={14} />
-              {profile.location} · Open to relocation
-            </p>
-            <div className="actions">
-              <Link className="cta" to="/#projects">
-                Explore my work <ArrowDownRight size={17} />
-              </Link>
-              {__HAS_RESUME__ && (
-                <a href="/resume/abimanyu-wahyu-palagan.pdf" download>
-                  <Download size={16} /> Download résumé
-                </a>
-              )}
-            </div>
-            <Social />
+        <LookupFigure />
+      </section>
+      <section id="projects" tabIndex={-1} className="journal-section">
+        <h2>Professional work</h2>
+        <div className="work-spread">
+          <div id="experience" tabIndex={-1}>
+            <small>{job.date}</small>
+            <h3>{job.role}</h3>
+            <p className="employer">{job.org}</p>
+            <p className="meta">{job.place}</p>
+            <ul className="contributions">
+              {contributions.map(([slug, copy, label]) => (
+                <li key={slug}>
+                  <p>{copy}</p>
+                  <Link className="notebook-link" to={"/projects/" + slug}>
+                    {label} <ArrowUpRight size={15} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
           <WorkExplorer />
         </div>
       </section>
-      <Section id="about" no="01" title="About me">
-        <div className="about-copy">
-          <p>
-            I'm a Software Engineer based in Yogyakarta, Indonesia, with
-            professional experience developing and maintaining education
-            technology applications. My primary focus is backend development,
-            including APIs, business logic, and databases.
-          </p>
-          <p>
-            I've also contributed to Angular frontend development and automated
-            development and database maintenance workflows with Jenkins and
-            GitHub Actions. I enjoy understanding how applications are built,
-            maintained, and delivered.
-          </p>
+      <section className="journal-section">
+        <h2>Projects &amp; writing</h2>
+        <div className="journal-index">
+          <article>
+            <small>Engineering note</small>
+            <h3>
+              <Link to="/how-this-site-ships">
+                Fixing a focus outline without breaking keyboard navigation{" "}
+                <ArrowUpRight />
+              </Link>
+            </h3>
+            <p>
+              A visual bug, a browser regression test, and the commit that
+              shipped the fix.
+            </p>
+          </article>
+          <article>
+            <small>Academic project / Bangkit</small>
+            <h3>
+              <Link to="/projects/huze">
+                Building the backend for Huze <ArrowUpRight />
+              </Link>
+            </h3>
+            <p>
+              {getProject("huze")?.summary} I developed and deployed the backend
+              on Google Cloud Platform.
+            </p>
+          </article>
+          <article>
+            <small>Personal project / Go</small>
+            <h3>
+              <Link to="/projects/online-store-backend">
+                Inside the Online Store Backend <ArrowUpRight />
+              </Link>
+            </h3>
+            <p>
+              Product browsing, shopping carts, checkout, and JWT authentication
+              in a Go and PostgreSQL API.
+            </p>
+          </article>
         </div>
-      </Section>
-      <Section id="expertise" no="02" title="Engineering expertise">
-        <div className="cards">
-          {expertise.map((e, i) => {
-            const Icon = [Braces, Layers, Workflow][i];
-            return (
-              <article key={e.title} className="card">
-                <Icon className="accent" />
-                <h3>{e.title}</h3>
-                <p>{e.copy}</p>
-                <Tags values={e.tech} />
-              </article>
-            );
-          })}
+      </section>
+      <section className="journal-section">
+        <h2>Background</h2>
+        <div className="background-grid">
+          <div id="education" tabIndex={-1}>
+            <small>2020–2024</small>
+            <h3>Universitas Islam Negeri Sunan Kalijaga</h3>
+            <p>Bachelor of Informatics · Software Engineering</p>
+            <p className="meta">GPA 3.69 / 4.00</p>
+          </div>
+          <div>
+            <small>{cohort.date}</small>
+            <h3>{cohort.org}</h3>
+            <p>{cohort.role}</p>
+            <p>{cohort.items[0]}</p>
+          </div>
         </div>
-      </Section>
-      <Section id="experience" no="03" title="Experience">
-        <ol className="timeline">
-          {career.map((c) => (
-            <li key={c.org}>
-              <small>{c.date}</small>
-              <h3>{c.role}</h3>
-              <strong>{c.org}</strong>
-              <p className="meta">{c.place}</p>
-              <ul>
-                {c.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <Tags values={c.tech} />
-            </li>
-          ))}
-        </ol>
-      </Section>
-      <Section id="projects" no="04" title="Selected work">
-        {["Professional contributions", "Personal & academic projects"].map(
-          (group, i) => (
-            <div className="group" key={group}>
-              <h3>{group}</h3>
-              {projects
-                .filter((p) => (p.category === "Professional") === (i === 0))
-                .map((p) => (
-                  <article className="project-row" key={p.slug}>
-                    <div>
-                      <small>{p.category}</small>
-                      <h4>{p.title}</h4>
-                      <p>{p.summary}</p>
-                      <Tags values={p.tech} />
-                    </div>
-                    <Link
-                      className="back"
-                      to={"/projects/" + p.slug}
-                      aria-label={"View case study: " + p.title}
-                    >
-                      View case study <ArrowUpRight size={16} />
-                    </Link>
-                  </article>
-                ))}
+        <div id="expertise" tabIndex={-1}>
+          <details>
+            <summary>Engineering expertise and technologies</summary>
+            <div className="skills-list">
+              {expertise.map((e) => (
+                <p key={e.title}>
+                  <strong>{e.title}</strong> {e.tech.join(" · ")}
+                </p>
+              ))}
             </div>
-          ),
-        )}
-      </Section>
-      <Section id="education" no="05" title="Education">
-        <small>2020–2024</small>
-        <h3>Universitas Islam Negeri Sunan Kalijaga</h3>
-        <p>Bachelor of Informatics · Software Engineering</p>
-        <p className="meta">GPA 3.69 / 4.00</p>
-      </Section>
-      <Section id="contact" no="06" title="Let’s build something.">
-        <p>
-          I'm happy to connect about software engineering opportunities,
-          technical projects, and professional collaboration.
-        </p>
-        <a className="email" href={"mailto:" + profile.email}>
-          <Mail size={19} />
-          {profile.email}
+          </details>
+        </div>
+      </section>
+      <section
+        id="contact"
+        tabIndex={-1}
+        className="journal-section contact-line"
+      >
+        <div>
+          <h2>Get in touch</h2>
+          <p>For software engineering opportunities and collaboration.</p>
+        </div>
+        <a className="notebook-link" href={"mailto:" + profile.email}>
+          {profile.email} <ArrowUpRight size={16} />
         </a>
-        <p className="meta">{profile.location}</p>
-        <Social />
-      </Section>
+      </section>
     </div>
   );
 }

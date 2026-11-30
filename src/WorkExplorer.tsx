@@ -5,7 +5,7 @@ import { getProject } from "./projects";
 import { StackDrawing } from "./StackDrawing";
 
 const examples = [
-  { label: "App", slug: "edtech-platform-engineering", icon: Code2 },
+  { label: "EdTech", slug: "edtech-platform-engineering", icon: Code2 },
   {
     label: "Database",
     slug: "database-maintenance-automation",
@@ -52,12 +52,12 @@ export function WorkExplorer() {
             </ol>
           </div>
         </div>
-        <h2>
+        <h3>
           <Link to={"/projects/" + project.slug}>
             {project.title}
             <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
-        </h2>
+        </h3>
       </div>
     </section>
   );

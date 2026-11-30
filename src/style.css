@@ -302,12 +302,12 @@ footer {
   border-radius: 50%;
   background: var(--accent);
 }
-.explorer-content h2 {
+.explorer-content h3 {
   border-top: 1px solid var(--border);
   font-size: 1.1rem;
   letter-spacing: -0.015em;
 }
-.explorer-content h2 a {
+.explorer-content h3 a {
   display: flex;
   min-height: 50px;
   padding-top: 8px;
@@ -315,7 +315,7 @@ footer {
   justify-content: space-between;
   gap: 12px;
 }
-.explorer-content h2 svg {
+.explorer-content h3 svg {
   flex-shrink: 0;
   color: var(--accent);
 }
