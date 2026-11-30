@@ -1,6 +1,5 @@
 .notebook {
   container-type: inline-size;
-  --display: Georgia, "Times New Roman", serif;
 }
 
 .notebook-intro {
@@ -82,8 +81,8 @@
   gap: clamp(22px, 5vw, 72px);
   align-items: start;
 }
-.work-spread .work-explorer {
-  background: var(--surface);
+.work-spread {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 }
 .work-spread h3,
 .background-grid h3 {
@@ -95,18 +94,18 @@
 }
 .contributions {
   list-style: none;
-  margin-top: 15px;
 }
 .contributions li {
   padding: 12px 0;
   border-top: 1px solid var(--border);
 }
 .contributions a {
-  font-size: 0.9rem;
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 .journal-index {
   display: grid;
-  grid-template-columns: 1.25fr 1fr 1fr;
+  grid-template-columns: 1.1fr 1fr;
   gap: 24px;
 }
 .journal-index h3 {
@@ -153,6 +152,17 @@
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
+@container (min-width: 781px) {
+  .index-note {
+    grid-row: span 2;
+    border-right: 1px solid var(--border);
+    padding-right: clamp(24px, 5vw, 72px);
+  }
+  .index-note h3 {
+    font-size: clamp(2rem, 3.4vw, 3.2rem);
+    line-height: 1.08;
+  }
+}
 @container (max-width: 780px) {
   .notebook-intro,
   .work-spread,
@@ -182,15 +192,226 @@
     overflow-wrap: anywhere;
   }
 }
-.intro-letter .standfirst {
-  font: 400 clamp(1.4rem, 2.2vw, 2rem)/1.32 var(--display);
-  letter-spacing: -0.025em;
+.intro-copy {
+  max-width: 46ch;
+  font-size: 1.12rem;
+  line-height: 1.6;
+  margin-bottom: 1.4rem;
+}
+.career-plot {
+  margin: 0;
+  padding: clamp(18px, 3vw, 38px);
+  background: var(--surface);
+  border-block: 1px solid var(--control);
+}
+.career-plot figcaption {
+  font: italic 1.7rem/1.25 var(--display);
+  margin-bottom: 24px;
+}
+.plot-years,
+.career-plot time {
+  font: 0.78rem/1.5 var(--mono);
+  color: var(--muted);
+}
+.plot-years {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--control);
+  padding-bottom: 5px;
+}
+.career-plot ul {
+  list-style: none;
+  background: repeating-linear-gradient(
+    to right,
+    var(--border) 0 1px,
+    transparent 1px 16.6%
+  );
+  padding-block: 10px;
+}
+.career-plot a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0 14px;
+}
+.career-plot a::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: var(--start, 0%);
+  width: var(--duration, 66.6%);
+  height: 4px;
+  background: var(--accent);
+}
+.career-plot li:nth-child(2) {
+  --start: 48%;
+  --duration: 8%;
+}
+.career-plot li:nth-child(3) {
+  --start: 79%;
+  --duration: 21%;
+}
+.career-plot a:hover span,
+.career-plot a:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .career-plot a::after {
+    transform-origin: left;
+    transition: transform 0.2s ease;
+  }
+  .career-plot a:hover::after,
+  .career-plot a:focus-visible::after {
+    transform: scaleY(2);
+  }
+}
+.demo-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+.demo-buttons button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--control);
+  border-radius: 3px;
+}
+.focus-sample {
+  border: 1px solid var(--border);
+  padding: 14px 18px;
+  background: var(--surface);
+}
+.focus-sample strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.35rem;
+}
+.focus-sample a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  min-height: 44px;
+  text-decoration: underline;
+}
+.notebook .focus-sample.old-focus:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.focus-sample:not(.old-focus):focus strong {
+  text-decoration: underline;
+  text-decoration-color: var(--focus);
+  text-underline-offset: 4px;
+}
+.notebook-intro {
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.16fr);
+  gap: clamp(12px, 3vw, 48px);
+  padding: clamp(44px, 6vw, 92px) 0;
+}
+.notebook .occupation,
+.journal-section small {
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+}
+.byline h1 {
+  font-size: clamp(3.2rem, 5.9vw, 5.65rem);
+  letter-spacing: -0.065em;
+  max-width: 12ch;
+}
+.intro-copy {
+  max-width: 43ch;
+}
+.intro-actions a:first-child {
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: 1px;
+}
+.gatehouse {
+  position: relative;
+  isolation: isolate;
+  background: var(--bg);
+  width: 100%;
+  aspect-ratio: 3/2;
+}
+.gatehouse img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* Map the scan’s pale paper to white before turning the ink into light. */
+  filter: grayscale(1) contrast(1.16) invert(1) sepia(0.65) brightness(0.94);
+  mix-blend-mode: screen;
+}
+
+[data-theme="light"] .gatehouse img {
+  mix-blend-mode: multiply;
+  /* White contributes nothing under multiply, so the page supplies the paper. */
+  filter: sepia(0.23) contrast(1.22);
+}
+.pennant {
+  position: absolute;
+  left: 81.38%;
+  top: 2.85%;
+  width: 3.5%;
+  height: 2%;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 35%, 0 100%);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .notebook-intro:has(.intro-actions a:is(:hover, :focus-visible)) .pennant {
+    animation: pennant-stir 0.75s ease-in-out 2 alternate;
+  }
+}
+@keyframes pennant-stir {
+  50% {
+    transform: skewY(13deg) scaleX(0.88);
+  }
+}
+.journal-section {
+  position: relative;
+  border-top: 3px double var(--control);
+}
+.contributions li {
+  padding: 2px 0;
+}
+.contributions .notebook-link {
+  width: 100%;
+  min-height: 56px;
+  justify-content: space-between;
+  font: 400 clamp(1.2rem, 2vw, 1.5rem) var(--display);
+  text-decoration: none;
   color: var(--text);
-  margin-bottom: 16px;
 }
-.intro-letter > .intro-actions {
-  margin-top: 20px;
+.contributions .notebook-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
 }
-.notebook-intro .byline h1 {
-  font-size: clamp(3.15rem, 6.8vw, 6.5rem);
+.contributions svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.career-plot {
+  margin-bottom: 28px;
+}
+@container (max-width:780px) {
+  .notebook-intro {
+    grid-template-columns: 1fr;
+    padding: 32px 0;
+    gap: 12px;
+  }
+  .gatehouse {
+    max-width: 540px;
+    justify-self: center;
+  }
+  .byline h1 {
+    max-width: 14ch;
+  }
+  .intro-copy {
+    margin-bottom: 1rem;
+  }
 }

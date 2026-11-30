@@ -10,8 +10,6 @@ export interface Project {
   title: string;
   category: "Professional" | "Personal" | "Academic";
   summary: string;
-  context: string;
-  contributions: string[];
   repositoryUrl?: string;
   demoUrl?: string;
   tech: string[];
@@ -24,13 +22,7 @@ export const projects: Project[] = [
     title: "EdTech application engineering",
     category: "Professional",
     summary:
-      "Backend features and Angular frontend contributions for an education technology application.",
-    context:
-      "At Zettabyte, I contributed to one of two major education technology applications delivered for a client between May 2025 and August 2026.",
-    contributions: [
-      "Developed and maintained backend features supporting application functionality and business requirements.",
-      "Contributed to Angular frontend development.",
-    ],
+      "At Zettabyte, I developed and maintained backend features for one of two education applications delivered to a client. I also worked on its Angular frontend.",
     tech: ["JavaScript", "Express.js", "GraphQL", "MongoDB", "Angular"],
     nodes: [
       [
@@ -62,10 +54,7 @@ export const projects: Project[] = [
     title: "Database maintenance automation",
     category: "Professional",
     summary:
-      "Database sanitization automated with Jenkins to support maintenance workflows.",
-    context:
-      "My work at Zettabyte included automating a database maintenance process.",
-    contributions: ["Automated database sanitization using Jenkins."],
+      "At Zettabyte, I used Jenkins to automate database sanitization as part of the team’s maintenance work.",
     tech: ["Jenkins", "Database automation"],
     nodes: [
       [
@@ -97,9 +86,7 @@ export const projects: Project[] = [
     title: "Development workflow automation",
     category: "Professional",
     summary:
-      "GitHub Actions workflows supporting day-to-day software development.",
-    context: "At Zettabyte, I worked on automation for development processes.",
-    contributions: ["Developed and maintained workflows using GitHub Actions."],
+      "At Zettabyte, I developed and maintained GitHub Actions workflows for the development team.",
     tech: ["GitHub Actions", "GitHub", "Git"],
     nodes: [
       [
@@ -131,12 +118,7 @@ export const projects: Project[] = [
     title: "Huze",
     category: "Academic",
     summary:
-      "A pet ownership application with APIs for application features and machine learning model execution.",
-    context: "Huze was my Bangkit Academy cloud computing capstone project.",
-    contributions: [
-      "Developed the backend for Huze.",
-      "Deployed the backend on Google Cloud Platform.",
-    ],
+      "For my Bangkit capstone, I developed and deployed the backend for Huze, a pet ownership app, on Google Cloud Platform. It has separate APIs for application features and machine learning model execution.",
     tech: ["Node.js", "Hapi.js", "PostgreSQL", "Flask", "GCP"],
     nodes: [
       [
@@ -176,13 +158,7 @@ export const projects: Project[] = [
     title: "Online Store Backend",
     category: "Personal",
     summary:
-      "A REST API for product browsing, shopping carts, checkout, and customer authentication.",
-    context:
-      "An online store backend built with Go and Gin, backed by PostgreSQL.",
-    contributions: [
-      "Built the store API for browsing products, managing a cart, and checking out.",
-      "Implemented customer authentication using JWT.",
-    ],
+      "I built a Go API for browsing products, managing a cart, and checking out. It uses PostgreSQL for storage and JWT for customer authentication.",
     tech: ["Go", "Gin", "PostgreSQL", "REST APIs", "JWT"],
     nodes: [
       [
