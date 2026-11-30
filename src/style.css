@@ -504,10 +504,8 @@ footer span {
     min-height: 58px;
     gap: 8px;
   }
-  .theme {
-    margin-left: auto;
-  }
   .menu {
+    margin-left: auto;
     display: grid;
   }
   nav {
@@ -523,6 +521,8 @@ footer span {
   nav.open {
     display: grid;
     gap: 0;
+    max-height: calc(100dvh - 58px);
+    overflow-y: auto;
   }
   nav a {
     padding: 12px;
@@ -543,6 +543,15 @@ footer span {
   }
   .project-row .back {
     margin-top: 8px;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .social a,
+  .email,
+  .diagram summary,
+  footer a {
+    min-height: 44px;
+    align-content: center;
   }
   .section-heading {
     gap: 8px;
