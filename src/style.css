@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@fontsource/germania-one/latin-400.css";
 @import "@fontsource/spectral/latin-400.css";
 @import "@fontsource/source-sans-3/latin-400.css";
 @import "@fontsource/source-sans-3/latin-600.css";
@@ -18,6 +19,7 @@
   --on: #fff;
   --art-fill: #48334e;
   --mono: "JetBrains Mono", Consolas, monospace;
+  --title: "Germania One", "Spectral", Georgia, serif;
   --display: "Spectral", Georgia, serif;
   font-family: "Source Sans 3", "Segoe UI", sans-serif;
   background: var(--bg);
@@ -803,6 +805,8 @@ nav a {
   font-weight: 400;
 }
 .reading h1 {
+  font-family: var(--title);
+  letter-spacing: -0.012em;
   font-size: clamp(2.6rem, 6vw, 4.6rem);
   line-height: 1.02;
 }
@@ -859,7 +863,7 @@ nav a {
   --folio: #291e33;
   --folio-edge: #9d805b;
   --wash: #442d50;
-  --margin-width: clamp(15px, 2.3vw, 30px);
+  --margin-width: clamp(9px, 1vw, 14px);
 }
 :root[data-theme="light"] {
   --binding: #59356c;
@@ -905,9 +909,12 @@ body {
   width: var(--margin-width);
   border-inline: 1px solid
     color-mix(in srgb, var(--folio-edge) 58%, transparent);
-  background:
-    url("/ornament/vine.svg") top center / 100% auto repeat-y,
-    color-mix(in srgb, var(--binding) 12%, transparent);
+  background: linear-gradient(
+    90deg,
+    transparent 45%,
+    color-mix(in srgb, var(--folio-edge) 38%, transparent) 45% 53%,
+    transparent 53%
+  );
 }
 #main::before {
   left: 0;
@@ -934,10 +941,6 @@ footer {
   #main {
     width: calc(100% - 12px);
     margin: 8px auto 14px;
-  }
-  #main::before,
-  #main::after {
-    background-size: 12px 48px;
   }
   #main .wrap {
     width: calc(100% - 24px);

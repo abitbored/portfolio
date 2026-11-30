@@ -20,7 +20,7 @@ Run `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm test`, `np
 
 ## Release
 
-Spectral and Source Sans 3 are self-hosted through Fontsource under the SIL Open Font License. The licenses are in public/licenses/.
+Germania One, Spectral, and Source Sans 3 are self-hosted through Fontsource under the SIL Open Font License. The licenses are in public/licenses/.
 
 ### Measurements from the previous design
 
