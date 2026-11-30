@@ -224,19 +224,10 @@ test("motion follows the visitor preference on home and project pages", async ({
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const wire = page.locator(".lookup-path i").first();
-  await expect(wire).toHaveCSS("animation-name", "request-connect");
-  await page.getByRole("button", { name: "abc", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("400 Bad Request");
-  await expect(page.getByRole("status")).toContainText(
-    "before issuing a database query",
-  );
+  const layer = page.locator(".stack-layer").first();
+  await expect(layer).toHaveCSS("animation-name", "stack-assemble");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(wire).toHaveCSS("animation-name", "none");
-  await page
-    .getByRole("link", { name: "Read the handler and trace the request" })
-    .click();
-  await expect(page.locator("#handler")).toBeFocused();
+  await expect(layer).toHaveCSS("animation-name", "none");
   await page.goto("/projects/online-store-backend");
   await page.locator(".diagram button").nth(1).click();
   await expect(page.locator(".wire-active")).toHaveCount(3);

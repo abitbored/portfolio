@@ -3,7 +3,6 @@ import { Link } from "./PageLink";
 import { career, expertise, profile } from "./profile";
 import { getProject } from "./projects";
 import { WorkExplorer } from "./WorkExplorer";
-import { LookupFigure } from "./LookupFigure";
 import "./notebook.css";
 
 const contributions = [
@@ -32,14 +31,20 @@ export function Home() {
         <div className="byline">
           <p className="occupation">{profile.role}</p>
           <h1>{profile.name}</h1>
-          <p className="standfirst">
-            I’m a backend-focused engineer based in Yogyakarta. At Zettabyte, I
-            worked on education software, contributed to its Angular frontend,
-            and automated database maintenance with Jenkins.
-          </p>
           <p className="location">
             <MapPin size={14} />
             {profile.location} · Open to relocation
+          </p>
+        </div>
+        <div className="intro-letter">
+          <p className="standfirst">
+            I’m Abi. I build the software behind web applications and the tools
+            that help teams maintain them.
+          </p>
+          <p>
+            At Zettabyte, that meant developing features for education software,
+            working on the Angular frontend, and automating database maintenance
+            with Jenkins.
           </p>
           <div className="intro-actions">
             <Link to="/#projects">
@@ -55,7 +60,6 @@ export function Home() {
             </a>
           </div>
         </div>
-        <LookupFigure />
       </section>
       <section id="projects" tabIndex={-1} className="journal-section">
         <h2>Professional work</h2>
