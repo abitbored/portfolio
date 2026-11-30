@@ -1,4 +1,4 @@
-# ~/abi
+# Abi’s illustrated field journal
 
 Abimanyu Wahyu Palagan’s English-language engineering portfolio. React, strict TypeScript, React Router, Vite, and Tailwind CSS produce a static site with a pre-rendered homepage, five case studies, and an engineering note.
 
@@ -10,7 +10,7 @@ Use Node 24 (the pinned version is in `.nvmrc`) and npm. Run `npm ci` followed b
 
 Edit profile links, expertise, and the career timeline in `src/profile.ts`. Home sections and education are in `src/Home.tsx`. Theme tokens and responsive rules are in `src/style.css`. The theme preference loads before rendering through `public/theme.js`.
 
-Add case studies in `src/projects.ts`. Give each a unique URL slug, a category, a factual summary, context, contributions, technologies, diagram nodes, and relationships. Each node has an ID, label, kind, and explanation. Each relationship names two existing IDs and describes their connection. The same collection supplies cards, routes, pre-rendered pages, and sitemap entries. Selectable diagram nodes and their textual descriptions are rendered by `src/Diagram.tsx`.
+Add case studies in `src/projects.ts`. Give each a unique URL slug, a category, a factual summary, technologies, diagram nodes, and relationships. Each node has an ID, label, kind, and explanation. Each relationship names two existing IDs and describes their connection. The same collection supplies cards, routes, pre-rendered pages, and sitemap entries. Selectable diagram nodes and their textual descriptions are rendered by `src/Diagram.tsx`.
 
 Keep private source résumés outside the repository. Place only the approved public PDF at `public/resume/abimanyu-wahyu-palagan.pdf` and rebuild to enable its download.
 
@@ -20,7 +20,9 @@ Run `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm test`, `np
 
 ## Release
 
-### Local measurements
+The gatehouse illustration was generated for this portfolio. Spectral and Source Sans 3 are self-hosted through Fontsource under the SIL Open Font License. The licenses are in public/licenses/.
+
+### Measurements from the previous design
 
 Lighthouse 13.6.0 measured the local production preview with its default simulated mobile settings (150 ms RTT, 1,638.4 Kbps throughput, 4× CPU slowdown). The median of three runs per route was:
 

@@ -63,7 +63,8 @@ function Header() {
     >
       <div className="bar">
         <Link className="brand" to="/" aria-label="Abi home">
-          <b>~/</b>abi
+          <img src="/favicon.svg" alt="" width="32" height="36" />
+          Abi
         </Link>
 
         <button
@@ -144,8 +145,9 @@ export function App() {
       </main>
       <footer>
         <div className="bar">
-          <Link className="brand" to="/">
-            <b>~/</b>abi
+          <Link className="brand" to="/" aria-label="Abi home">
+            <img src="/favicon.svg" alt="" width="32" height="36" />
+            Abi
           </Link>
           <span>
             © {new Date().getFullYear()} {profile.name}

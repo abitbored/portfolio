@@ -1,27 +1,58 @@
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Link } from "./PageLink";
 import { career, expertise, profile } from "./profile";
 import { getProject } from "./projects";
-import { WorkExplorer } from "./WorkExplorer";
 import "./notebook.css";
 
 const contributions = [
-  [
-    "edtech-platform-engineering",
-    "Developed backend features for an education platform and contributed to its Angular frontend.",
-    "Explore the EdTech contribution",
-  ],
-  [
-    "database-maintenance-automation",
-    "Automated database sanitization for maintenance work using Jenkins.",
-    "See the Jenkins sanitization flow",
-  ],
+  ["edtech-platform-engineering", "EdTech application development"],
+  ["database-maintenance-automation", "Database sanitization with Jenkins"],
   [
     "development-workflow-automation",
-    "Developed and maintained GitHub Actions workflows for the development team.",
-    "Explore development workflows",
+    "Development workflows with GitHub Actions",
   ],
 ] as const;
+
+function FocusDemo() {
+  const target = useRef<HTMLDivElement>(null);
+  const [before, setBefore] = useState(false);
+  function replay(old: boolean) {
+    setBefore(old);
+    target.current?.focus({ preventScroll: true });
+  }
+  return (
+    <div className="focus-demo">
+      <p>
+        Try the return from a case study. Then press Tab to follow the focus.
+      </p>
+      <div
+        className="demo-buttons"
+        role="group"
+        aria-label="Replay the focus change"
+      >
+        <button onClick={() => replay(true)}>Before the fix</button>
+        <button onClick={() => replay(false)}>After the fix</button>
+      </div>
+      <div
+        ref={target}
+        role="group"
+        tabIndex={-1}
+        aria-label={
+          before
+            ? "Before the fix, the whole list is outlined"
+            : "After the fix, the heading is marked"
+        }
+        className={before ? "focus-sample old-focus" : "focus-sample"}
+      >
+        <strong>Selected work</strong>
+        <Link to="/projects/huze">
+          Huze <ArrowUpRight size={14} />
+        </Link>
+      </div>
+    </div>
+  );
+}
 
 export function Home() {
   const [job, cohort] = career;
@@ -31,20 +62,10 @@ export function Home() {
         <div className="byline">
           <p className="occupation">{profile.role}</p>
           <h1>{profile.name}</h1>
-          <p className="location">
-            <MapPin size={14} />
-            {profile.location} · Open to relocation
-          </p>
-        </div>
-        <div className="intro-letter">
-          <p className="standfirst">
-            I’m Abi. I build the software behind web applications and the tools
-            that help teams maintain them.
-          </p>
-          <p>
-            At Zettabyte, that meant developing features for education software,
-            working on the Angular frontend, and automating database maintenance
-            with Jenkins.
+          <p className="intro-copy">
+            I’m Abi, a backend engineer in Yogyakarta. I’ve built education
+            software and automated database maintenance. I love medieval and
+            fantasy games, so I made this site feel like a field journal.
           </p>
           <div className="intro-actions">
             <Link to="/#projects">
@@ -60,33 +81,43 @@ export function Home() {
             </a>
           </div>
         </div>
+        <div className="gatehouse" aria-hidden="true">
+          <img
+            src="/art/gatehouse-960.webp"
+            srcSet="/art/gatehouse-540.webp 540w, /art/gatehouse-960.webp 960w"
+            sizes="(max-width: 800px) 94vw, 660px"
+            width="960"
+            height="640"
+            alt=""
+            fetchPriority="high"
+          />
+          <i className="pennant" />
+        </div>
       </section>
       <section id="projects" tabIndex={-1} className="journal-section">
         <h2>Professional work</h2>
         <div className="work-spread">
-          <div id="experience" tabIndex={-1}>
+          <div id="employer" tabIndex={-1}>
             <small>{job.date}</small>
-            <h3>{job.role}</h3>
-            <p className="employer">{job.org}</p>
+            <h3>{job.org}</h3>
+            <p className="employer">{job.role}</p>
             <p className="meta">{job.place}</p>
-            <ul className="contributions">
-              {contributions.map(([slug, copy, label]) => (
-                <li key={slug}>
-                  <p>{copy}</p>
-                  <Link className="notebook-link" to={"/projects/" + slug}>
-                    {label} <ArrowUpRight size={15} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
-          <WorkExplorer />
+          <ul className="contributions">
+            {contributions.map(([slug, label]) => (
+              <li key={slug}>
+                <Link className="notebook-link" to={"/projects/" + slug}>
+                  {label} <ArrowUpRight size={15} />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <section className="journal-section">
         <h2>Projects &amp; writing</h2>
         <div className="journal-index">
-          <article>
+          <article className="index-note">
             <small>Engineering note</small>
             <h3>
               <Link to="/how-this-site-ships">
@@ -94,10 +125,7 @@ export function Home() {
                 <ArrowUpRight />
               </Link>
             </h3>
-            <p>
-              A visual bug, a browser regression test, and the commit that
-              shipped the fix.
-            </p>
+            <FocusDemo />
           </article>
           <article>
             <small>Academic project / Bangkit</small>
@@ -107,8 +135,8 @@ export function Home() {
               </Link>
             </h3>
             <p>
-              {getProject("huze")?.summary} I developed and deployed the backend
-              on Google Cloud Platform.
+              For my Bangkit capstone, I built and deployed the backend for a
+              pet ownership app on Google Cloud Platform.
             </p>
           </article>
           <article>
@@ -122,11 +150,45 @@ export function Home() {
               Product browsing, shopping carts, checkout, and JWT authentication
               in a Go and PostgreSQL API.
             </p>
+            <a
+              className="notebook-link"
+              href={getProject("online-store-backend")?.repositoryUrl}
+            >
+              Read the Go source <ArrowUpRight size={15} />
+            </a>
           </article>
         </div>
       </section>
-      <section className="journal-section">
-        <h2>Background</h2>
+      <section id="experience" tabIndex={-1} className="journal-section">
+        <h2>Experience &amp; education</h2>
+        <figure className="career-plot">
+          <figcaption>Education &amp; work</figcaption>
+          <div className="plot-years" aria-hidden="true">
+            <span>2020</span>
+            <span>2023</span>
+            <span>2026</span>
+          </div>
+          <ul>
+            <li>
+              <Link to="/#education">
+                <span>Informatics degree</span>
+                <time>2020–24</time>
+              </Link>
+            </li>
+            <li>
+              <Link to="/projects/huze">
+                <span>Bangkit capstone</span>
+                <time>2023</time>
+              </Link>
+            </li>
+            <li>
+              <Link to="/#employer">
+                <span>Backend developer</span>
+                <time>2025–26</time>
+              </Link>
+            </li>
+          </ul>
+        </figure>
         <div className="background-grid">
           <div id="education" tabIndex={-1}>
             <small>2020–2024</small>
@@ -161,7 +223,7 @@ export function Home() {
       >
         <div>
           <h2>Get in touch</h2>
-          <p>For software engineering opportunities and collaboration.</p>
+          <p>I’m open to software engineering roles and relocation.</p>
         </div>
         <a className="notebook-link" href={"mailto:" + profile.email}>
           {profile.email} <ArrowUpRight size={16} />

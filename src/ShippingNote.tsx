@@ -1,3 +1,4 @@
+import { Link } from "./PageLink";
 import { profile } from "./profile";
 
 export const shippingNote = {
@@ -13,6 +14,9 @@ const testedCommit = "07ae69c5a18a579a281ba8b2032bf9610557f3d2";
 export function ShippingNote() {
   return (
     <article className="reading shipping-note">
+      <Link className="back" to="/#projects">
+        ← Selected work
+      </Link>
       <small>Engineering note</small>
       <h1>{shippingNote.title}</h1>
       <p className="lead">
