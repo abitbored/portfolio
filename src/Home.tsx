@@ -14,6 +14,77 @@ const contributions = [
   ],
 ] as const;
 
+const journalPages = {
+  Work: [
+    [
+      "Education software",
+      "Backend development & Angular",
+      "/projects/edtech-platform-engineering",
+    ],
+    [
+      "Database maintenance",
+      "Jenkins automation",
+      "/projects/database-maintenance-automation",
+    ],
+    [
+      "Development workflows",
+      "GitHub Actions",
+      "/projects/development-workflow-automation",
+    ],
+  ],
+  Projects: [
+    ["Huze", "Cloud computing capstone", "/projects/huze"],
+    ["Online store", "Go & PostgreSQL", "/projects/online-store-backend"],
+  ],
+  Writing: [
+    [
+      "How this site ships",
+      "A keyboard focus bug, from report to regression test",
+      "/how-this-site-ships",
+    ],
+  ],
+} as const;
+
+function JournalIndex() {
+  const [page, setPage] = useState<keyof typeof journalPages>("Work");
+  return (
+    <aside className="contents-leaf" aria-labelledby="contents-title">
+      <h2 id="contents-title">In this journal</h2>
+      <div
+        className="contents-tabs"
+        role="group"
+        aria-label="Journal categories"
+      >
+        {(Object.keys(journalPages) as (keyof typeof journalPages)[]).map(
+          (category) => (
+            <button
+              key={category}
+              type="button"
+              aria-pressed={category === page}
+              onClick={() => setPage(category)}
+            >
+              {category}
+            </button>
+          ),
+        )}
+      </div>
+      <ul className="contents-list" aria-label={page}>
+        {journalPages[page].map(([title, detail, to]) => (
+          <li key={to}>
+            <Link to={to}>
+              <span>
+                <strong>{title}</strong>
+                <small>{detail}</small>
+              </span>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  );
+}
+
 function FocusDemo() {
   const target = useRef<HTMLDivElement>(null);
   const [before, setBefore] = useState(false);
@@ -60,14 +131,12 @@ export function Home() {
     <div className="wrap notebook">
       <section id="about" tabIndex={-1} className="notebook-intro">
         <div className="byline">
-          <p className="occupation">{profile.role}</p>
+          <p className="occupation">{profile.role} · Yogyakarta</p>
           <h1>{profile.name}</h1>
-        </div>
-        <div>
           <p className="intro-copy">
-            I’m Abi, a backend engineer in Yogyakarta. I’ve built education
-            software and automated database maintenance. I love medieval and
-            fantasy games, so I made this site feel like a field journal.
+            I’m Abi. I build backends for education software and automate
+            database maintenance. My love of medieval fantasy games found its
+            way into these pages.
           </p>
           <div className="intro-actions">
             <Link to="/#projects">
@@ -83,6 +152,7 @@ export function Home() {
             </a>
           </div>
         </div>
+        <JournalIndex />
       </section>
       <section id="projects" tabIndex={-1} className="journal-section">
         <h2>Professional work</h2>
