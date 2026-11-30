@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Link } from "./PageLink";
 import { career, expertise, profile } from "./profile";
@@ -35,13 +35,6 @@ const journalPages = {
   Projects: [
     ["Huze", "Cloud computing capstone", "/projects/huze"],
     ["Online store", "Go & PostgreSQL", "/projects/online-store-backend"],
-  ],
-  Writing: [
-    [
-      "How this site ships",
-      "A keyboard focus bug, from report to regression test",
-      "/how-this-site-ships",
-    ],
   ],
 } as const;
 
@@ -82,46 +75,6 @@ function JournalIndex() {
         ))}
       </ul>
     </aside>
-  );
-}
-
-function FocusDemo() {
-  const target = useRef<HTMLDivElement>(null);
-  const [before, setBefore] = useState(false);
-  function replay(old: boolean) {
-    setBefore(old);
-    target.current?.focus({ preventScroll: true });
-  }
-  return (
-    <div className="focus-demo">
-      <p>
-        Try the return from a case study. Then press Tab to follow the focus.
-      </p>
-      <div
-        className="demo-buttons"
-        role="group"
-        aria-label="Replay the focus change"
-      >
-        <button onClick={() => replay(true)}>Before the fix</button>
-        <button onClick={() => replay(false)}>After the fix</button>
-      </div>
-      <div
-        ref={target}
-        role="group"
-        tabIndex={-1}
-        aria-label={
-          before
-            ? "Before the fix, the whole list is outlined"
-            : "After the fix, the heading is marked"
-        }
-        className={before ? "focus-sample old-focus" : "focus-sample"}
-      >
-        <strong>Selected work</strong>
-        <Link to="/projects/huze">
-          Huze <ArrowUpRight size={14} />
-        </Link>
-      </div>
-    </div>
   );
 }
 
@@ -175,18 +128,8 @@ export function Home() {
         </div>
       </section>
       <section className="journal-section">
-        <h2>Projects &amp; writing</h2>
+        <h2>Projects</h2>
         <div className="journal-index">
-          <article className="index-note">
-            <small>Engineering note</small>
-            <h3>
-              <Link to="/how-this-site-ships">
-                Fixing a focus outline without breaking keyboard navigation{" "}
-                <ArrowUpRight />
-              </Link>
-            </h3>
-            <FocusDemo />
-          </article>
           <article>
             <small>Academic project / Bangkit</small>
             <h3>

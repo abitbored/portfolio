@@ -34,11 +34,7 @@ for (const project of projects)
       expect(errors).toEqual([]);
     },
   );
-for (const path of [
-  "/",
-  "/projects/online-store-backend",
-  "/how-this-site-ships",
-])
+for (const path of ["/", "/projects/online-store-backend"])
   test("accessibility in both themes " + path, async ({ page }) => {
     await page.goto(path);
     for (const light of [false, true]) {
@@ -82,7 +78,11 @@ test("mobile navigation, history, theme, reduced motion and widths", async ({
   await expect(firstProject).toHaveCSS("outline-style", "solid");
 });
 test("unknown routes", async ({ page }) => {
-  for (const path of ["/missing", "/projects/unknown"]) {
+  for (const path of [
+    "/missing",
+    "/projects/unknown",
+    "/how-this-site-ships",
+  ]) {
     expect((await page.goto(path))?.status()).toBe(404);
     await expect(page.locator("h1")).toHaveText("Page not found");
   }
@@ -163,26 +163,6 @@ test("store examples follow the matching request path on a phone", async ({
   );
 });
 
-test("footer opens the pre-rendered engineering note on mobile", async ({
-  page,
-  request,
-}) => {
-  await page.setViewportSize({ width: 320, height: 640 });
-  await page.goto("/");
-  await page
-    .getByRole("contentinfo")
-    .getByRole("link", { name: "How this site ships" })
-    .click();
-  await expect(page).toHaveURL(/\/how-this-site-ships$/);
-  expect(await (await request.get(page.url())).text()).toContain(
-    "<h1>How this site ships</h1>",
-  );
-  await expect(page).toHaveTitle(/How this site ships/);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
-    320,
-  );
-});
-
 test.describe("phone navigation", () => {
   test.use({
     viewport: { width: 320, height: 568 },
@@ -235,20 +215,4 @@ test("diagram motion follows the visitor preference", async ({ page }) => {
     "animation-name",
     "trace-wire",
   );
-});
-test("focus demonstration transfers focus and preserves the next link", async ({
-  page,
-}) => {
-  await page.goto("/");
-  const sample = page.locator(".focus-sample");
-  for (const [label, outline] of [
-    ["Before the fix", "solid"],
-    ["After the fix", "none"],
-  ]) {
-    await page.getByRole("button", { name: label }).click();
-    await expect(sample).toBeFocused();
-    await expect(sample).toHaveCSS("outline-style", outline);
-    await page.keyboard.press("Tab");
-    await expect(sample.getByRole("link")).toBeFocused();
-  }
 });
