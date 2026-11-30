@@ -1,4 +1,5 @@
-export function StackDrawing() {
+import type { LucideIcon } from "lucide-react";
+export function StackDrawing({ icon: Icon }: { icon: LucideIcon }) {
   return (
     <svg
       className="stack-art"
@@ -40,8 +41,8 @@ export function StackDrawing() {
             />
             <path d="m61 24 120-57 120 57-120 58z" fill="url(#mesh)" />
             {i === 2 && (
-              <g strokeWidth="3">
-                <path d="m158 15-17 6 14 10m48-9 17 6-13 9m-18-25-15 28" />
+              <g transform="translate(181 -2) matrix(1 .48 -1 .48 0 0)">
+                <Icon width="54" height="54" strokeWidth="1.6" />
               </g>
             )}
           </g>

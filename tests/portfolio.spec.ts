@@ -88,6 +88,30 @@ test("unknown routes", async ({ page }) => {
   }
 });
 
+test("hero project explorer updates the flow and opens the matching case study", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 680 });
+  await page.goto("/");
+  const explorer = page.getByRole("region", {
+    name: "Explore professional work",
+  });
+  for (const [label, node, title] of [
+    ["Database", "Sanitization", "Database maintenance automation"],
+    ["Workflow", "Repository event", "Development workflow automation"],
+    ["App", "Frontend", "EdTech application engineering"],
+  ]) {
+    const choice = explorer.getByRole("button", { name: label, exact: true });
+    await choice.focus();
+    await page.keyboard.press("Enter");
+    await expect(choice).toHaveAttribute("aria-pressed", "true");
+    await expect(explorer.getByText(node, { exact: true })).toBeVisible();
+    await expect(explorer.getByRole("link", { name: title })).toBeVisible();
+  }
+  await explorer.getByRole("link").click();
+  await expect(page.locator("h1")).toHaveText("EdTech application engineering");
+});
+
 test("store examples follow the matching request path on a phone", async ({
   page,
 }) => {
