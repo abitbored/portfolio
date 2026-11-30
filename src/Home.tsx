@@ -151,48 +151,33 @@ export function Home() {
       </section>
       <section id="experience" tabIndex={-1} className="journal-section">
         <h2>Experience &amp; education</h2>
-        <figure className="career-plot">
-          <figcaption>Education &amp; work</figcaption>
-          <div className="plot-years" aria-hidden="true">
-            <span>2020</span>
-            <span>2023</span>
-            <span>2026</span>
-          </div>
-          <ul>
-            <li>
-              <Link to="/#education">
-                <span>Informatics degree</span>
-                <time>2020–24</time>
+        <ol className="career-record">
+          <li>
+            <p className="record-date">2025–2026</p>
+            <div>
+              <h3>{job.role}</h3>
+              <Link className="notebook-link" to="/#employer">
+                Work at {job.org} <ArrowUpRight size={15} />
               </Link>
-            </li>
-            <li>
-              <Link to="/projects/huze">
-                <span>Bangkit capstone</span>
-                <time>2023</time>
-              </Link>
-            </li>
-            <li>
-              <Link to="/#employer">
-                <span>Backend developer</span>
-                <time>2025–26</time>
-              </Link>
-            </li>
-          </ul>
-        </figure>
-        <div className="background-grid">
-          <div id="education" tabIndex={-1}>
-            <small>2020–2024</small>
-            <h3>Universitas Islam Negeri Sunan Kalijaga</h3>
-            <p>Bachelor of Informatics · Software Engineering</p>
-            <p className="meta">GPA 3.69 / 4.00</p>
-          </div>
-          <div>
-            <small>{cohort.date}</small>
-            <h3>{cohort.org}</h3>
-            <p>{cohort.role}</p>
-            <p>{cohort.items[0]}</p>
-          </div>
-        </div>
+            </div>
+          </li>
+          <li id="education" tabIndex={-1}>
+            <p className="record-date">2020–2024</p>
+            <div>
+              <h3>Bachelor of Informatics</h3>
+              <p>Universitas Islam Negeri Sunan Kalijaga</p>
+              <p className="meta">Software Engineering · GPA 3.69 / 4.00</p>
+              <div className="capstone-note">
+                <small>{cohort.date}</small>
+                <h4>{cohort.org}</h4>
+                <p>{cohort.role}</p>
+                <Link className="notebook-link" to="/projects/huze">
+                  Read the Huze capstone <ArrowUpRight size={15} />
+                </Link>
+              </div>
+            </div>
+          </li>
+        </ol>
         <div id="expertise" tabIndex={-1}>
           <details>
             <summary>Engineering expertise and technologies</summary>
