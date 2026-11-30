@@ -152,6 +152,17 @@ export function Home() {
             </a>
           </div>
         </div>
+        <div className="cover-portrait">
+          <img
+            src="/portraits/abi-1280.webp"
+            srcSet="/portraits/abi-640.webp 640w, /portraits/abi-1280.webp 1280w"
+            sizes="(max-width: 880px) 94vw, 660px"
+            width="1280"
+            height="720"
+            alt="An oil-style portrait of Abi in purple and gold armor, holding his helmet beside a sunlit window."
+            fetchPriority="high"
+          />
+        </div>
         <JournalIndex />
       </section>
       <section id="projects" tabIndex={-1} className="journal-section">
