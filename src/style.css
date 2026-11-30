@@ -4,19 +4,19 @@
 @import "@fontsource/source-sans-3/latin-600.css";
 :root {
   color-scheme: dark;
-  --bg: #1d201d;
-  --surface: #242823;
-  --raised: #30352e;
-  --border: #565747;
-  --control: #969383;
-  --text: #eee4cd;
-  --muted: #c8c4b4;
-  --accent: #e2bd79;
-  --strong: #813c32;
-  --hover: #813c32;
-  --focus: #ffd896;
+  --bg: #261c30;
+  --surface: #30233b;
+  --raised: #3d2e49;
+  --border: #65506f;
+  --control: #a78cae;
+  --text: #f5ebdb;
+  --muted: #d4c6d4;
+  --accent: #dbb5ee;
+  --strong: #653779;
+  --hover: #653779;
+  --focus: #f3cd94;
   --on: #fff;
-  --art-fill: #35382e;
+  --art-fill: #48334e;
   --mono: "JetBrains Mono", Consolas, monospace;
   --display: "Spectral", Georgia, serif;
   font-family: "Source Sans 3", "Segoe UI", sans-serif;
@@ -25,18 +25,18 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f4ecd9;
-  --surface: #f8f1e2;
-  --raised: #ece1c8;
-  --border: #c9bca4;
-  --control: #786c55;
-  --text: #25231e;
-  --muted: #5b5446;
-  --accent: #813c32;
-  --strong: #813c32;
-  --hover: #6c3329;
-  --focus: #813c32;
-  --art-fill: #e8dcc1;
+  --bg: #f6eedf;
+  --surface: #faf4ea;
+  --raised: #ede2e6;
+  --border: #ccbac9;
+  --control: #826786;
+  --text: #322339;
+  --muted: #645367;
+  --accent: #653779;
+  --strong: #653779;
+  --hover: #4c275e;
+  --focus: #653779;
+  --art-fill: #e9dce9;
 }
 * {
   box-sizing: border-box;

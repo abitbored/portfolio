@@ -343,14 +343,15 @@
   height: 100%;
   object-fit: contain;
   /* Map the scan’s pale paper to white before turning the ink into light. */
-  filter: grayscale(1) contrast(1.16) invert(1) sepia(0.65) brightness(0.94);
+  filter: grayscale(1) contrast(1.16) invert(1) sepia(0.33) hue-rotate(245deg)
+    brightness(0.94);
   mix-blend-mode: screen;
 }
 
 [data-theme="light"] .gatehouse img {
   mix-blend-mode: multiply;
   /* White contributes nothing under multiply, so the page supplies the paper. */
-  filter: sepia(0.23) contrast(1.22);
+  filter: grayscale(1) sepia(0.36) hue-rotate(245deg) contrast(1.24);
 }
 .pennant {
   position: absolute;
