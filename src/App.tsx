@@ -7,6 +7,14 @@ import { Detail, Missing } from "./Detail";
 import { getProject } from "./projects";
 import { profile } from "./profile";
 import { ShippingNote, shippingNote } from "./ShippingNote";
+function Wordmark() {
+  return (
+    <Link className="brand" to="/" aria-label="Abi home">
+      <span>Abi</span>
+    </Link>
+  );
+}
+
 export function metadata(path: string) {
   if (path.replace(/\/$/, "") === shippingNote.path) {
     return {
@@ -62,10 +70,7 @@ function Header() {
       }}
     >
       <div className="bar">
-        <Link className="brand" to="/" aria-label="Abi home">
-          <img src="/favicon.svg" alt="" width="32" height="36" />
-          Abi
-        </Link>
+        <Wordmark />
 
         <button
           ref={trigger}
@@ -145,10 +150,7 @@ export function App() {
       </main>
       <footer>
         <div className="bar">
-          <Link className="brand" to="/" aria-label="Abi home">
-            <img src="/favicon.svg" alt="" width="32" height="36" />
-            Abi
-          </Link>
+          <Wordmark />
           <span>
             © {new Date().getFullYear()} {profile.name}
           </span>

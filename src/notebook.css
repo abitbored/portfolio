@@ -333,6 +333,8 @@
 }
 .gatehouse {
   position: relative;
+  isolation: isolate;
+  background: var(--bg);
   width: 100%;
   aspect-ratio: 3/2;
 }
@@ -340,13 +342,15 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: invert(1) sepia(0.65) saturate(0.7) brightness(0.92);
+  /* Map the scan’s pale paper to white before turning the ink into light. */
+  filter: grayscale(1) contrast(1.16) invert(1) sepia(0.65) brightness(0.94);
   mix-blend-mode: screen;
 }
 
 [data-theme="light"] .gatehouse img {
   mix-blend-mode: multiply;
-  filter: sepia(0.23);
+  /* White contributes nothing under multiply, so the page supplies the paper. */
+  filter: sepia(0.23) contrast(1.22);
 }
 .pennant {
   position: absolute;

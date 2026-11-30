@@ -414,7 +414,7 @@ footer {
   border-top: 1px solid var(--border);
   margin-top: 76px;
 }
-footer span {
+footer .bar > span {
   margin-right: auto;
 }
 .reading {
@@ -688,7 +688,7 @@ footer span {
     flex-wrap: wrap;
     padding: 18px 0;
   }
-  footer span {
+  footer .bar > span {
     width: calc(100% - 68px);
     font-size: 0.76rem;
   }
@@ -785,8 +785,8 @@ footer span {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 1px;
-  font: 400 2.1rem/1 var(--display);
+  min-height: 44px;
+  font: 400 2rem/1 var(--display);
   letter-spacing: -0.07em;
 }
 nav a {
@@ -838,4 +838,18 @@ nav a {
 .back,
 .reading small {
   font-family: inherit;
+}
+
+.brand span::first-letter {
+  color: transparent;
+  background: url("/favicon.svg") no-repeat center / contain;
+  padding-inline: 0.09em;
+  margin-right: 0.025em;
+}
+@media (forced-colors: active) {
+  .brand span::first-letter {
+    color: LinkText;
+    background: none;
+    padding: 0;
+  }
 }
