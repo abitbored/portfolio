@@ -86,9 +86,9 @@ export function StoreWalkthrough({ project }: { project: Project }) {
       <h2>Try a product lookup</h2>
       <section className="store-example" aria-label="Local API example">
         <p>
-          Choose a product ID to replay a response in your browser. Both examples
-          were captured by running the Go handler locally with a simulated
-          database containing one sample notebook.
+          Choose a product ID to replay a response in your browser. Both
+          examples were captured by running the Go handler locally with a
+          simulated database containing one sample notebook.
         </p>
         <label htmlFor="sample-id">Product ID</label>
         <select
