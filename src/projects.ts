@@ -172,6 +172,7 @@ export const projects: Project[] = [
   },
   {
     slug: "online-store-backend",
+    repositoryUrl: "https://github.com/abitbored/online-store",
     title: "Online Store Backend",
     category: "Personal",
     summary:

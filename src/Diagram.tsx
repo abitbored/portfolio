@@ -1,7 +1,16 @@
 import { useState } from "react";
 import type { Project } from "./projects";
-export function Diagram({ project }: { project: Project }) {
-  const [id, setId] = useState(project.nodes[0][0]);
+export function Diagram({
+  project,
+  guidedNode,
+  onExplore,
+}: {
+  project: Project;
+  guidedNode?: string;
+  onExplore?: () => void;
+}) {
+  const [manualId, setManualId] = useState(project.nodes[0][0]);
+  const id = guidedNode ?? manualId;
   const selected = project.nodes.find((n) => n[0] === id) ?? project.nodes[0];
   const label = (key: string) => project.nodes.find((n) => n[0] === key)?.[1];
   return (
@@ -43,7 +52,10 @@ export function Diagram({ project }: { project: Project }) {
             <button
               key={key}
               aria-pressed={key === selected[0]}
-              onClick={() => setId(key)}
+              onClick={() => {
+                setManualId(key);
+                onExplore?.();
+              }}
             >
               <small>{kind}</small>
               {name}

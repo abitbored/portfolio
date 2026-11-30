@@ -3,6 +3,7 @@ import { Link } from "./PageLink";
 import { ArrowLeft } from "lucide-react";
 import { getProject } from "./projects";
 import { Diagram } from "./Diagram";
+import { StoreWalkthrough } from "./StoreWalkthrough";
 export function Tags({ values }: { values: string[] }) {
   return (
     <ul className="tags" aria-label="Technologies">
@@ -45,8 +46,14 @@ export function Detail() {
           <li key={c}>{c}</li>
         ))}
       </ul>
-      <h2>Technical overview</h2>
-      <Diagram key={project.slug} project={project} />
+      {project.slug === "online-store-backend" ? (
+        <StoreWalkthrough project={project} />
+      ) : (
+        <>
+          <h2>Technical overview</h2>
+          <Diagram key={project.slug} project={project} />
+        </>
+      )}
       {project.repositoryUrl && (
         <p>
           <a href={project.repositoryUrl}>Project repository</a>
