@@ -2,24 +2,23 @@ import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import { Link } from "./PageLink";
 import { career, expertise, profile } from "./profile";
 import { getProject } from "./projects";
-import { WorkExplorer } from "./WorkExplorer";
 import "./notebook.css";
 
 const contributions = [
   [
     "edtech-platform-engineering",
     "Developed backend features for an education platform and contributed to its Angular frontend.",
-    "Explore the EdTech contribution",
+    "EdTech application development",
   ],
   [
     "database-maintenance-automation",
     "Automated database sanitization for maintenance work using Jenkins.",
-    "See the Jenkins sanitization flow",
+    "Database sanitization with Jenkins",
   ],
   [
     "development-workflow-automation",
     "Developed and maintained GitHub Actions workflows for the development team.",
-    "Explore development workflows",
+    "Development workflows with GitHub Actions",
   ],
 ] as const;
 
@@ -66,21 +65,20 @@ export function Home() {
         <div className="work-spread">
           <div id="experience" tabIndex={-1}>
             <small>{job.date}</small>
-            <h3>{job.role}</h3>
-            <p className="employer">{job.org}</p>
+            <h3>{job.org}</h3>
+            <p className="employer">{job.role}</p>
             <p className="meta">{job.place}</p>
-            <ul className="contributions">
-              {contributions.map(([slug, copy, label]) => (
-                <li key={slug}>
-                  <p>{copy}</p>
-                  <Link className="notebook-link" to={"/projects/" + slug}>
-                    {label} <ArrowUpRight size={15} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
-          <WorkExplorer />
+          <ul className="contributions">
+            {contributions.map(([slug, copy, label]) => (
+              <li key={slug}>
+                <Link className="notebook-link" to={"/projects/" + slug}>
+                  {label} <ArrowUpRight size={15} />
+                </Link>
+                <p>{copy}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <section className="journal-section">

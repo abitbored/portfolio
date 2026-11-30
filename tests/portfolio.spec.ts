@@ -88,30 +88,27 @@ test("unknown routes", async ({ page }) => {
   }
 });
 
-test("professional project explorer updates the flow and opens the matching case study", async ({
+test("professional work links directly to each contribution", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 320, height: 680 });
-  await page.goto("/");
-  const explorer = page.getByRole("region", {
-    name: "Explore professional work",
-  });
-  for (const [label, node, title] of [
-    ["Database", "Sanitization", "Database maintenance automation"],
-    ["Workflow", "Repository event", "Development workflow automation"],
-    ["EdTech", "Frontend", "EdTech application engineering"],
+  await page.setViewportSize({ width: 390, height: 844 });
+  const work = page.locator("#projects");
+  for (const [label, slug] of [
+    ["EdTech application development", "edtech-platform-engineering"],
+    ["Database sanitization with Jenkins", "database-maintenance-automation"],
+    [
+      "Development workflows with GitHub Actions",
+      "development-workflow-automation",
+    ],
   ]) {
-    const choice = explorer.getByRole("button", { name: label, exact: true });
-    await choice.focus();
-    await page.keyboard.press("Enter");
-    await expect(choice).toHaveAttribute("aria-pressed", "true");
-    await expect(explorer.getByText(node, { exact: true })).toBeVisible();
-    await expect(explorer.getByRole("link", { name: title })).toBeVisible();
+    await page.goto("/#experience");
+    await expect(page.locator("#experience")).toBeFocused();
+    await work.getByRole("link", { name: label }).click();
+    await expect(page).toHaveURL(new RegExp("/projects/" + slug + "$"));
+    await page.getByRole("link", { name: "Back to selected work" }).click();
+    await expect(work).toBeFocused();
   }
-  await explorer.getByRole("link").click();
-  await expect(page.locator("h1")).toHaveText("EdTech application engineering");
 });
-
 test("store examples follow the matching request path on a phone", async ({
   page,
 }) => {
@@ -219,15 +216,9 @@ test.describe("phone navigation", () => {
   });
 });
 
-test("motion follows the visitor preference on home and project pages", async ({
-  page,
-}) => {
+test("diagram motion follows the visitor preference", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  const layer = page.locator(".stack-layer").first();
-  await expect(layer).toHaveCSS("animation-name", "stack-assemble");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(layer).toHaveCSS("animation-name", "none");
   await page.goto("/projects/online-store-backend");
   await page.locator(".diagram button").nth(1).click();
   await expect(page.locator(".wire-active")).toHaveCount(3);

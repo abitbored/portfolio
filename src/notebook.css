@@ -82,8 +82,8 @@
   gap: clamp(22px, 5vw, 72px);
   align-items: start;
 }
-.work-spread .work-explorer {
-  background: var(--surface);
+.work-spread {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 }
 .work-spread h3,
 .background-grid h3 {
@@ -95,14 +95,14 @@
 }
 .contributions {
   list-style: none;
-  margin-top: 15px;
 }
 .contributions li {
   padding: 12px 0;
   border-top: 1px solid var(--border);
 }
 .contributions a {
-  font-size: 0.9rem;
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 .journal-index {
   display: grid;
