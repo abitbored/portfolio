@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Link } from "./PageLink";
 import { career, expertise, profile } from "./profile";
@@ -5,22 +6,53 @@ import { getProject } from "./projects";
 import "./notebook.css";
 
 const contributions = [
-  [
-    "edtech-platform-engineering",
-    "Developed backend features for an education platform and contributed to its Angular frontend.",
-    "EdTech application development",
-  ],
-  [
-    "database-maintenance-automation",
-    "Automated database sanitization for maintenance work using Jenkins.",
-    "Database sanitization with Jenkins",
-  ],
+  ["edtech-platform-engineering", "EdTech application development"],
+  ["database-maintenance-automation", "Database sanitization with Jenkins"],
   [
     "development-workflow-automation",
-    "Developed and maintained GitHub Actions workflows for the development team.",
     "Development workflows with GitHub Actions",
   ],
 ] as const;
+
+function FocusDemo() {
+  const target = useRef<HTMLDivElement>(null);
+  const [before, setBefore] = useState(false);
+  function replay(old: boolean) {
+    setBefore(old);
+    target.current?.focus({ preventScroll: true });
+  }
+  return (
+    <div className="focus-demo">
+      <p>
+        Try the return from a case study. Then press Tab to follow the focus.
+      </p>
+      <div
+        className="demo-buttons"
+        role="group"
+        aria-label="Replay the focus change"
+      >
+        <button onClick={() => replay(true)}>Before the fix</button>
+        <button onClick={() => replay(false)}>After the fix</button>
+      </div>
+      <div
+        ref={target}
+        role="group"
+        tabIndex={-1}
+        aria-label={
+          before
+            ? "Before the fix, the whole list is outlined"
+            : "After the fix, the heading is marked"
+        }
+        className={before ? "focus-sample old-focus" : "focus-sample"}
+      >
+        <strong>Selected work</strong>
+        <Link to="/projects/huze">
+          Huze <ArrowUpRight size={14} />
+        </Link>
+      </div>
+    </div>
+  );
+}
 
 export function Home() {
   const [job, cohort] = career;
@@ -30,16 +62,10 @@ export function Home() {
         <div className="byline">
           <p className="occupation">{profile.role}</p>
           <h1>{profile.name}</h1>
-          <p className="location">Open to relocation</p>
-        </div>
-        <div className="intro-letter">
-          <p className="standfirst">
-            I’m Abi, a software engineer based in Yogyakarta.
-          </p>
-          <p>
-            At Zettabyte, I built backend features for education software,
-            worked on its Angular frontend, and automated database maintenance
-            with Jenkins.
+          <p className="intro-copy">
+            I’m Abi. I build backends for web applications in Yogyakarta,
+            Indonesia. Most recently I worked on education software at
+            Zettabyte.
           </p>
           <div className="intro-actions">
             <Link to="/#projects">
@@ -55,6 +81,34 @@ export function Home() {
             </a>
           </div>
         </div>
+        <figure className="career-plot">
+          <figcaption>Education &amp; work</figcaption>
+          <div className="plot-years" aria-hidden="true">
+            <span>2020</span>
+            <span>2023</span>
+            <span>2026</span>
+          </div>
+          <ul>
+            <li>
+              <Link to="/#education">
+                <span>Informatics degree</span>
+                <time>2020–24</time>
+              </Link>
+            </li>
+            <li>
+              <Link to="/projects/huze">
+                <span>Bangkit capstone</span>
+                <time>2023</time>
+              </Link>
+            </li>
+            <li>
+              <Link to="/#experience">
+                <span>Backend developer</span>
+                <time>2025–26</time>
+              </Link>
+            </li>
+          </ul>
+        </figure>
       </section>
       <section id="projects" tabIndex={-1} className="journal-section">
         <h2>Professional work</h2>
@@ -66,12 +120,11 @@ export function Home() {
             <p className="meta">{job.place}</p>
           </div>
           <ul className="contributions">
-            {contributions.map(([slug, copy, label]) => (
+            {contributions.map(([slug, label]) => (
               <li key={slug}>
                 <Link className="notebook-link" to={"/projects/" + slug}>
                   {label} <ArrowUpRight size={15} />
                 </Link>
-                <p>{copy}</p>
               </li>
             ))}
           </ul>
@@ -88,10 +141,7 @@ export function Home() {
                 <ArrowUpRight />
               </Link>
             </h3>
-            <p>
-              A visual bug, a browser regression test, and the commit that
-              shipped the fix.
-            </p>
+            <FocusDemo />
           </article>
           <article>
             <small>Academic project / Bangkit</small>
@@ -161,7 +211,7 @@ export function Home() {
       >
         <div>
           <h2>Get in touch</h2>
-          <p>I’m open to software engineering roles.</p>
+          <p>I’m open to software engineering roles and relocation.</p>
         </div>
         <a className="notebook-link" href={"mailto:" + profile.email}>
           {profile.email} <ArrowUpRight size={16} />

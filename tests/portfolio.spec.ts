@@ -236,3 +236,19 @@ test("diagram motion follows the visitor preference", async ({ page }) => {
     "trace-wire",
   );
 });
+test("focus demonstration transfers focus and preserves the next link", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const sample = page.locator(".focus-sample");
+  for (const [label, outline] of [
+    ["Before the fix", "solid"],
+    ["After the fix", "none"],
+  ]) {
+    await page.getByRole("button", { name: label }).click();
+    await expect(sample).toBeFocused();
+    await expect(sample).toHaveCSS("outline-style", outline);
+    await page.keyboard.press("Tab");
+    await expect(sample.getByRole("link")).toBeFocused();
+  }
+});
