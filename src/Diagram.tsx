@@ -16,8 +16,8 @@ export function Diagram({
   return (
     <figure className="diagram">
       <figcaption>
-        Conceptual architecture — simplified illustration, not a production
-        topology.
+        Select a component to explore its role. Conceptual architecture —
+        simplified illustration, not a production topology.
       </figcaption>
       <div className="diagram-body">
         <div className="diagram-nodes">

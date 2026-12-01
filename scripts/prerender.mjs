@@ -39,7 +39,7 @@ for (const path of [...paths, "/404"]) {
             },
             {
               "@type": "WebSite",
-              name: "~/abi",
+              name: profile.name + " | Engineering portfolio",
               ...(base ? { url: base } : {}),
             },
           ],
@@ -57,13 +57,20 @@ for (const path of [...paths, "/404"]) {
       () =>
         canonical +
         data +
+        (base && valid
+          ? '<meta property="og:image" content="' +
+            esc(base) +
+            '/share.png"><meta name="twitter:image" content="' +
+            esc(base) +
+            '/share.png"><meta property="og:image:alt" content="Abimanyu Wahyu Palagan — Software Engineer">'
+          : "") +
         '<meta name="description" content="' +
         esc(description) +
         '"><meta property="og:type" content="website"><meta property="og:title" content="' +
         esc(title) +
         '"><meta property="og:description" content="' +
         esc(description) +
-        '"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="' +
+        '"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' +
         esc(title) +
         '"><meta name="twitter:description" content="' +
         esc(description) +

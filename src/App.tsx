@@ -80,7 +80,7 @@ function Header() {
           className={open ? "open" : ""}
           aria-label="Main navigation"
         >
-          {["Work", "Experience", "Contact"].map((label) => (
+          {["Work", "Experience", "About", "Contact"].map((label) => (
             <Link
               onClick={() => setOpen(false)}
               key={label}
@@ -89,6 +89,11 @@ function Header() {
               {label}
             </Link>
           ))}
+          {__HAS_RESUME__ && (
+            <a href={profile.resumePath} download>
+              Résumé
+            </a>
+          )}
         </nav>
         <button
           className="icon theme"
