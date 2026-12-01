@@ -128,10 +128,11 @@ export function Home() {
           <h3>{job.org}</h3>
           <p className="role-line">{job.role}</p>
           <p>
-            I worked on one of two education platforms delivered for a client.
-            My responsibilities spanned application business logic, data access,
-            and Angular features. I also maintained development workflows for
-            the team and used English in day-to-day collaboration.
+            My main responsibility was backend development for a client’s
+            education platform. Alongside feature work, I helped troubleshoot
+            servers, supported application deployments, and contributed to
+            application security work. I used English in daily collaboration
+            with the team.
           </p>
         </div>
       </section>
@@ -150,9 +151,10 @@ export function Home() {
         <div>
           <p>
             I’m an Informatics graduate in Yogyakarta, Indonesia. I enjoy
-            working out what happens between a request and the data it changes.
-            Outside engineering, I love medieval fantasy games; that’s where
-            this portfolio got its lettering and purple binding.
+            tracing problems across the API, database, and infrastructure. I’m
+            particularly interested in cloud engineering and secure software
+            delivery. Outside engineering, I love medieval fantasy games; that’s
+            where this portfolio got its lettering and purple binding.
           </p>
           <div id="education" tabIndex={-1} className="education">
             <h3>Education</h3>

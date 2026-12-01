@@ -29,11 +29,15 @@ export const projects: Project[] = [
     title: "EdTech Platform Engineering",
     category: "Professional",
     context: "Backend Developer · Zettabyte",
-    deck: "Backend features, application business logic, and Angular contributions for a production education platform.",
+    deck: "GraphQL and MongoDB work on academic assessments, student results, and certification workflows.",
     sections: [
       {
-        heading: "My contribution",
-        body: "My primary responsibility was developing and maintaining backend features. I worked with Node.js, GraphQL, and MongoDB on application logic and data access, and contributed to Angular features on the same application.",
+        heading: "Assessment and certification",
+        body: "I worked on the backend logic behind academic configurations, assessments, and student results. My work included maintaining the GraphQL APIs that exposed this data and investigating inconsistencies in the underlying MongoDB records.",
+      },
+      {
+        heading: "Working with the frontend team",
+        body: "I worked with frontend developers to agree on what each feature needed from the API and contributed to the Angular application itself. That gave me a view of both sides of a feature, from the data a screen requested to the logic that supplied it.",
       },
     ],
     summary:
@@ -62,6 +66,118 @@ export const projects: Project[] = [
     edges: [
       ["ui", "api", "Requests application functionality"],
       ["api", "db", "Reads and writes application data"],
+    ],
+  },
+  {
+    slug: "cloud-backup-engineering",
+    title: "Cloud backup engineering",
+    category: "Professional",
+    context: "Infrastructure · July–December 2026",
+    deck: "Configuring cross-account S3 replication, tracing a failed copy to a policy mismatch, and contributing to disaster recovery procedures.",
+    summary:
+      "I configured and troubleshot Amazon S3 replication across AWS accounts and Regions. The work covered both new uploads and objects already in storage.",
+    tech: ["Amazon S3", "AWS IAM", "S3 Batch Replication"],
+    sections: [
+      {
+        heading: "Extending live replication",
+        body: "Some source buckets already replicated to another destination. Before adding a destination, I checked which role the live rule used and which permissions it still needed. I adapted the shared guide to each bucket’s Region and lifecycle configuration and used S3 Batch Replication for existing objects.",
+      },
+      {
+        heading: "Why the destination rejected every copy",
+        body: "I compared a failing rule with a working one and traced the difference to the role named in the rule. The destination bucket policy allowed a different role. I applied a correction. Verification was still pending at the end of the investigation: a new object needed to show completed replication, and the batch report needed to show zero failures.",
+      },
+      {
+        heading: "Making the backup procedures usable",
+        body: "I flagged three assumptions in the replication guide: where the batch manifest could be stored, when Object Lock permissions were needed, and which encryption settings were in use. I contributed the findings to the implementation report and change record. The disaster recovery documentation also covered database backups, source repository backups, and file backups.",
+      },
+    ],
+    nodes: [
+      [
+        "live",
+        "Live replication",
+        "New uploads",
+        "The source bucket’s replication rule specifies a destination and the role S3 uses to copy eligible objects.",
+      ],
+      [
+        "batch",
+        "Batch replication",
+        "Existing objects",
+        "A batch job handles objects already in storage. Its completion report gives an object-level record of successes and failures.",
+      ],
+      [
+        "destination",
+        "Destination bucket",
+        "Cross-account access",
+        "The receiving bucket’s policy must allow the replication role named by the source rule.",
+      ],
+    ],
+    edges: [
+      ["live", "destination", "Copies eligible new objects"],
+      ["batch", "destination", "Requests replication of existing objects"],
+    ],
+  },
+  {
+    slug: "jenkins-backup-pipelines",
+    title: "Jenkins backup pipelines",
+    category: "Professional",
+    context: "Cloud Backup Engineer · Backup automation",
+    deck: "Backing up S3 files to a second AWS Region and to Azure, with independent checks for missing or unreadable copies.",
+    summary:
+      "I built two Jenkins backup pipelines and separate daily jobs to check their results. Each destination needed a different way to tell a missing file from an expected difference.",
+    tech: ["Jenkins", "Amazon S3", "Azure", "SFTP"],
+    sections: [
+      {
+        heading: "Why matching file counts failed",
+        body: "Every 15 minutes, Jenkins assumed an AWS role and synced objects to S3 in another Region. Deleting a source file deliberately left its backup in place. Once that happened, even a healthy backup could have a different file count. I replaced the count comparison with a check that each source object had a corresponding backup. Extra destination objects were expected.",
+      },
+      {
+        heading: "Checking a moving source",
+        body: "I moved validation into a read-only daily job. It gives recent files time to arrive and checks apparent gaps again before reporting them, since a copy can finish while the job is running. I aligned the schedules and validation dates to UTC and estimated the cost of listing objects when choosing the check frequency.",
+      },
+      {
+        heading: "Verifying each SFTP upload",
+        body: "The second pipeline copied files from S3 to Azure over SFTP each day. I found that an interactive session could exit successfully even after an individual upload failed, so I added a check for each upload. Some accented filenames also changed on arrival. The Azure validation job matched those files by their embedded UUID so a renamed copy could still be identified.",
+      },
+      {
+        heading: "Reading files back",
+        body: "Both validation jobs read back a random sample of files. On S3, fetching the object exposed an access error that the metadata check had obscured. I requested the required permission and it was granted. At the last Azure check, two files were still unaccounted for. That reconciliation remains open.",
+      },
+      {
+        heading: "Maintaining the Jenkins jobs",
+        body: "On the Windows runner, I fixed Unicode handling for object names, a line-ending issue in temporary credentials, and an SFTP batch-mode change that interfered with authentication. I then organized the sync and validation scripts for peer review while preserving their behavior and exit codes.",
+      },
+    ],
+    nodes: [
+      [
+        "source",
+        "Source objects",
+        "Input",
+        "The source listing identifies the files expected at each destination.",
+      ],
+      [
+        "regional",
+        "Regional S3 backup",
+        "15-minute sync",
+        "Copies objects across Regions and retains backup copies after source deletion.",
+      ],
+      [
+        "azure",
+        "Azure file backup",
+        "Daily sync",
+        "Transfers files over SFTP and checks each upload individually.",
+      ],
+      [
+        "checks",
+        "Read-only validation",
+        "Daily checks",
+        "Separate jobs reconcile each destination against the source and read back a random sample of files.",
+      ],
+    ],
+    edges: [
+      ["source", "regional", "Copies objects across Regions"],
+      ["source", "azure", "Transfers files over SFTP"],
+      ["regional", "checks", "Provides retained copies for verification"],
+      ["azure", "checks", "Provides uploaded files for reconciliation"],
     ],
   },
   {

@@ -1,6 +1,6 @@
 # Abi’s field journal
 
-Abimanyu Wahyu Palagan’s English-language engineering portfolio. React, strict TypeScript, React Router, Vite, and Tailwind CSS produce a static site with a pre-rendered homepage and five case studies.
+Abimanyu Wahyu Palagan’s English-language engineering portfolio. React, strict TypeScript, React Router, Vite, and Tailwind CSS produce a static site with a pre-rendered homepage and individual case studies.
 
 ## Local development
 
