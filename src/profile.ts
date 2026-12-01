@@ -1,4 +1,5 @@
 export const profile = {
+  resumePath: "/resume/abimanyu-wahyu-palagan.pdf",
   name: "Abimanyu Wahyu Palagan",
   role: "Software Engineer",
   location: "Yogyakarta, Indonesia",
@@ -11,31 +12,15 @@ export const profile = {
 export const expertise = [
   {
     title: "Backend engineering",
-    copy: "APIs, business logic, databases, and application services.",
-    tech: [
-      "JavaScript",
-      "Node.js",
-      "Express.js",
-      "GraphQL",
-      "Go",
-      "Gin",
-      "Python",
-      "Hapi.js",
-      "Flask",
-      "REST APIs",
-      "MongoDB",
-      "PostgreSQL",
-    ],
+    copy: "GraphQL APIs, business logic, and MongoDB data models.",
   },
   {
-    title: "Frontend engineering",
-    copy: "Web application features and frontend integration with backend services.",
-    tech: ["Angular", "JavaScript", "HTML", "CSS"],
+    title: "Infrastructure automation",
+    copy: "Database sanitization with Jenkins and development workflows in GitHub Actions.",
   },
   {
-    title: "Infrastructure & automation",
-    copy: "Database maintenance, development workflows, and cloud deployment.",
-    tech: ["Jenkins", "GitHub Actions", "GCP", "Git"],
+    title: "Frontend integration",
+    copy: "Angular features connected to application APIs.",
   },
 ];
 export const career = [
@@ -43,7 +28,7 @@ export const career = [
     org: "Zettabyte Pte. Ltd.",
     role: "Backend Developer",
     date: "May 2025 – August 2026",
-    place: "Yogyakarta, Indonesia · On-site",
+    place: "Yogyakarta, Indonesia",
     items: [
       "Developed and maintained features for one of two major education technology applications delivered for a client.",
       "Contributed to Angular frontend development.",

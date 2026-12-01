@@ -1,221 +1,192 @@
-import { useState } from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "./PageLink";
 import { career, expertise, profile } from "./profile";
-import { getProject } from "./projects";
+import { projects, type Project } from "./projects";
 import "./notebook.css";
 
-const contributions = [
-  ["edtech-platform-engineering", "EdTech application development"],
-  ["database-maintenance-automation", "Database sanitization with Jenkins"],
-  [
-    "development-workflow-automation",
-    "Development workflows with GitHub Actions",
-  ],
-] as const;
-
-const journalPages = {
-  Work: [
-    [
-      "Education software",
-      "Backend development & Angular",
-      "/projects/edtech-platform-engineering",
-    ],
-    [
-      "Database maintenance",
-      "Jenkins automation",
-      "/projects/database-maintenance-automation",
-    ],
-    [
-      "Development workflows",
-      "GitHub Actions",
-      "/projects/development-workflow-automation",
-    ],
-  ],
-  Projects: [
-    ["Huze", "Cloud computing capstone", "/projects/huze"],
-    ["Online store", "Go & PostgreSQL", "/projects/online-store-backend"],
-  ],
-} as const;
-
-function JournalIndex() {
-  const [page, setPage] = useState<keyof typeof journalPages>("Work");
+function Profiles({ includeEmail = false }: { includeEmail?: boolean }) {
   return (
-    <aside className="contents-leaf" aria-labelledby="contents-title">
-      <h2 id="contents-title">In this journal</h2>
-      <div
-        className="contents-tabs"
-        role="group"
-        aria-label="Journal categories"
-      >
-        {(Object.keys(journalPages) as (keyof typeof journalPages)[]).map(
-          (category) => (
-            <button
-              key={category}
-              type="button"
-              aria-pressed={category === page}
-              onClick={() => setPage(category)}
-            >
-              {category}
-            </button>
-          ),
-        )}
+    <div className="profile-links">
+      {includeEmail && <a href={"mailto:" + profile.email}>Email me</a>}
+      <a href={profile.github}>
+        GitHub <ArrowUpRight size={15} />
+      </a>
+      <a href={profile.linkedin}>
+        LinkedIn <ArrowUpRight size={15} />
+      </a>
+    </div>
+  );
+}
+
+function StudyEntry({
+  project,
+  featured = false,
+}: {
+  project: Project;
+  featured?: boolean;
+}) {
+  return (
+    <article className={featured ? "study-entry flagship" : "study-entry"}>
+      <div>
+        <small>{project.context}</small>
+        <h3>
+          <Link to={"/projects/" + project.slug}>
+            {project.title} <ArrowUpRight aria-hidden="true" size={19} />
+          </Link>
+        </h3>
+        <p>{project.deck}</p>
+        <ul className="tech-line" aria-label="Technologies">
+          {project.tech.slice(0, 4).map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
       </div>
-      <ul className="contents-list" aria-label={page}>
-        {journalPages[page].map(([title, detail, to]) => (
-          <li key={to}>
-            <Link to={to}>
-              <span>
-                <strong>{title}</strong>
-                <small>{detail}</small>
-              </span>
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </aside>
+      {featured && (
+        <div className="layer-list">
+          <small>Application layers</small>
+          <ol>
+            {project.nodes.map(([id, name, kind]) => (
+              <li key={id}>
+                <span>{kind}</span>
+                {name}
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </article>
   );
 }
 
 export function Home() {
   const [job, cohort] = career;
+  const [flagship, ...supporting] = projects.filter(
+    (p) => p.category === "Professional",
+  );
   return (
     <div className="wrap notebook">
-      <section id="about" tabIndex={-1} className="notebook-intro">
-        <div className="byline">
-          <p className="occupation">{profile.role} · Yogyakarta</p>
-          <h1>{profile.name}</h1>
-          <p className="intro-copy">
-            I’m Abi. I build backends for education software and automate
-            database maintenance. My love of medieval fantasy games found its
-            way into these pages.
-          </p>
-          <div className="intro-actions">
-            <Link to="/#projects">
+      <section className="portfolio-intro" aria-labelledby="owner">
+        <p className="rubric">{profile.role} · Indonesia</p>
+        <h1 id="owner">{profile.name}</h1>
+        <p className="hero-lead">
+          Building reliable software, from application to infrastructure.
+        </p>
+        <p className="hero-summary">
+          I’m Abi, a software engineer focused on backend development. At
+          Zettabyte, I built features for a production education platform,
+          contributed to its Angular frontend, and automated database
+          maintenance.
+        </p>
+        <div className="hero-links">
+          <div className="actions-row">
+            <Link className="work-link" to="/#projects">
               Explore my work <ArrowDown size={16} />
             </Link>
-            {__HAS_RESUME__ && (
-              <a href="/resume/abimanyu-wahyu-palagan.pdf" download>
+            {__HAS_RESUME__ ? (
+              <a href={profile.resumePath} download>
                 Download résumé
               </a>
+            ) : (
+              <Link to="/#contact">Get in touch</Link>
             )}
-            <a href={"mailto:" + profile.email}>
-              Email me <ArrowUpRight size={15} />
-            </a>
           </div>
+          <Profiles includeEmail />
         </div>
-        <JournalIndex />
       </section>
-      <section id="projects" tabIndex={-1} className="journal-section">
-        <h2>Professional work</h2>
-        <div className="work-spread">
-          <div id="employer" tabIndex={-1}>
-            <small>{job.date}</small>
-            <h3>{job.org}</h3>
-            <p className="employer">{job.role}</p>
-            <p className="meta">{job.place}</p>
+      <section
+        id="expertise"
+        tabIndex={-1}
+        aria-label="Core expertise"
+        className="expertise-strip"
+      >
+        {expertise.map((e) => (
+          <div key={e.title}>
+            <h2>{e.title}</h2>
+            <p>{e.copy}</p>
           </div>
-          <ul className="contributions">
-            {contributions.map(([slug, label]) => (
-              <li key={slug}>
-                <Link className="notebook-link" to={"/projects/" + slug}>
-                  {label} <ArrowUpRight size={15} />
-                </Link>
-              </li>
+        ))}
+      </section>
+      <section id="projects" tabIndex={-1} className="folio-section">
+        <h2>Selected engineering work</h2>
+        <StudyEntry project={flagship} featured />
+        <div className="entry-pair">
+          {supporting.map((p) => (
+            <StudyEntry key={p.slug} project={p} />
+          ))}
+        </div>
+      </section>
+      <section
+        id="experience"
+        tabIndex={-1}
+        className="folio-section split-section"
+      >
+        <h2>Professional experience</h2>
+        <div id="employer" tabIndex={-1}>
+          <small>
+            <span>{job.date}</span> · {job.place}
+          </small>
+          <h3>{job.org}</h3>
+          <p className="role-line">{job.role}</p>
+          <p>
+            I worked on one of two education platforms delivered for a client.
+            My responsibilities spanned application business logic, data access,
+            and Angular features. I also maintained development workflows for
+            the team and used English in day-to-day collaboration.
+          </p>
+        </div>
+      </section>
+      <section className="folio-section">
+        <h2>Personal projects &amp; capstone</h2>
+        <div className="entry-pair">
+          {projects
+            .filter((p) => p.category !== "Professional")
+            .map((p) => (
+              <StudyEntry key={p.slug} project={p} />
             ))}
-          </ul>
         </div>
       </section>
-      <section className="journal-section">
-        <h2>Projects</h2>
-        <div className="journal-index">
-          <article>
-            <small>Academic project / Bangkit</small>
-            <h3>
-              <Link to="/projects/huze">
-                Building the backend for Huze <ArrowUpRight />
-              </Link>
-            </h3>
+      <section id="about" tabIndex={-1} className="folio-section split-section">
+        <h2>About Abi</h2>
+        <div>
+          <p>
+            I’m an Informatics graduate in Yogyakarta, Indonesia. I enjoy
+            working out what happens between a request and the data it changes.
+            Outside engineering, I love medieval fantasy games; that’s where
+            this portfolio got its lettering and purple binding.
+          </p>
+          <div id="education" tabIndex={-1} className="education">
+            <h3>Education</h3>
+            <small>2020–2024</small>
+            <h4>Universitas Islam Negeri Sunan Kalijaga</h4>
             <p>
-              For my Bangkit capstone, I built and deployed the backend for a
-              pet ownership app on Google Cloud Platform.
+              Bachelor of Informatics · Software Engineering
+              <br />
+              GPA 3.69 / 4.00
             </p>
-          </article>
-          <article>
-            <small>Personal project / Go</small>
-            <h3>
-              <Link to="/projects/online-store-backend">
-                Inside the Online Store Backend <ArrowUpRight />
-              </Link>
-            </h3>
+            <small>{cohort.date}</small>
+            <h4>{cohort.org}</h4>
             <p>
-              Product browsing, shopping carts, checkout, and JWT authentication
-              in a Go and PostgreSQL API.
+              {cohort.role} · <Link to="/projects/huze">Huze capstone</Link>
             </p>
-            <a
-              className="notebook-link"
-              href={getProject("online-store-backend")?.repositoryUrl}
-            >
-              Read the Go source <ArrowUpRight size={15} />
-            </a>
-          </article>
-        </div>
-      </section>
-      <section id="experience" tabIndex={-1} className="journal-section">
-        <h2>Experience &amp; education</h2>
-        <ol className="career-record">
-          <li>
-            <p className="record-date">2025–2026</p>
-            <div>
-              <h3>{job.role}</h3>
-              <Link className="notebook-link" to="/#employer">
-                Work at {job.org} <ArrowUpRight size={15} />
-              </Link>
-            </div>
-          </li>
-          <li id="education" tabIndex={-1}>
-            <p className="record-date">2020–2024</p>
-            <div>
-              <h3>Bachelor of Informatics</h3>
-              <p>Universitas Islam Negeri Sunan Kalijaga</p>
-              <p className="meta">Software Engineering · GPA 3.69 / 4.00</p>
-              <div className="capstone-note">
-                <small>{cohort.date}</small>
-                <h4>{cohort.org}</h4>
-                <p>{cohort.role}</p>
-                <Link className="notebook-link" to="/projects/huze">
-                  Read the Huze capstone <ArrowUpRight size={15} />
-                </Link>
-              </div>
-            </div>
-          </li>
-        </ol>
-        <div id="expertise" tabIndex={-1}>
-          <details>
-            <summary>Engineering expertise and technologies</summary>
-            <div className="skills-list">
-              {expertise.map((e) => (
-                <p key={e.title}>
-                  <strong>{e.title}</strong> {e.tech.join(" · ")}
-                </p>
-              ))}
-            </div>
-          </details>
+          </div>
         </div>
       </section>
       <section
         id="contact"
         tabIndex={-1}
-        className="journal-section contact-line"
+        className="folio-section split-section"
       >
+        <h2>Let’s build something.</h2>
         <div>
-          <h2>Get in touch</h2>
-          <p>I’m open to software engineering roles and relocation.</p>
+          <p>
+            Have a backend role or an engineering project in mind? I’d be happy
+            to hear about it.
+          </p>
+          <a className="contact-address" href={"mailto:" + profile.email}>
+            {profile.email} <ArrowRight size={18} />
+          </a>
+          <Profiles />
         </div>
-        <a className="notebook-link" href={"mailto:" + profile.email}>
-          {profile.email} <ArrowUpRight size={16} />
-        </a>
       </section>
     </div>
   );

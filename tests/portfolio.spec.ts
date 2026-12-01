@@ -62,9 +62,7 @@ test("mobile navigation, history, theme, reduced motion and widths", async ({
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.getByRole("link", { name: "Explore my work" }).click();
-  await page
-    .getByRole("link", { name: "Inside the Online Store Backend" })
-    .click();
+  await page.getByRole("link", { name: "Online Store Backend" }).click();
   await expect(page.locator("h1")).toHaveText("Online Store Backend");
   await page.goBack();
   await expect(page).toHaveURL(/#projects$/);
@@ -94,12 +92,9 @@ test("professional work links directly to each contribution", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   const work = page.locator("#projects");
   for (const [label, slug] of [
-    ["EdTech application development", "edtech-platform-engineering"],
-    ["Database sanitization with Jenkins", "database-maintenance-automation"],
-    [
-      "Development workflows with GitHub Actions",
-      "development-workflow-automation",
-    ],
+    ["EdTech Platform Engineering", "edtech-platform-engineering"],
+    ["Database maintenance automation", "database-maintenance-automation"],
+    ["Development workflow automation", "development-workflow-automation"],
   ]) {
     await page.goto("/#experience");
     await expect(page.locator("#experience")).toBeFocused();
@@ -185,7 +180,7 @@ test.describe("phone navigation", () => {
       .getByRole("link", { name: "Work" })
       .tap();
     const study = page.getByRole("link", {
-      name: "Inside the Online Store Backend",
+      name: "Online Store Backend",
     });
     await study.tap();
     await page.locator(".diagram button").nth(1).tap();
