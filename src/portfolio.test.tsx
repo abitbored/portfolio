@@ -17,7 +17,7 @@ function mount(path = "/") {
     </MemoryRouter>,
   );
 }
-test("home identifies the engineer, career dates and all five case studies", () => {
+test("home identifies the engineer, career dates and all case studies", () => {
   mount();
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
     profile.name,
@@ -36,7 +36,7 @@ test("home identifies the engineer, career dates and all five case studies", () 
   }
 });
 test("slugs, node IDs and relationships are consistent", () => {
-  expect(new Set(projects.map((p) => p.slug)).size).toBe(5);
+  expect(new Set(projects.map((p) => p.slug)).size).toBe(projects.length);
   for (const p of projects) {
     const ids = new Set(p.nodes.map((n) => n[0]));
     expect(ids.size).toBe(p.nodes.length);

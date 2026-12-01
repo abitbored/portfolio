@@ -28,7 +28,7 @@ export const career = [
     org: "Zettabyte Pte. Ltd.",
     role: "Backend Developer",
     date: "May 2025 – August 2026",
-    place: "Yogyakarta, Indonesia",
+    place: "Indonesia · On-site",
     items: [
       "Developed and maintained features for one of two major education technology applications delivered for a client.",
       "Contributed to Angular frontend development.",
